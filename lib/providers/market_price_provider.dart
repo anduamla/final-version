@@ -1,0 +1,98 @@
+import 'package:flutter/material.dart';
+import '../services/api_service.dart';
+
+class MarketPrice {
+  final int id;
+  final String nameEn;
+  final String nameAm;
+  final String regionEn;
+  final String regionAm;
+  final String zoneEn;
+  final String zoneAm;
+  final String priceEn;
+  final String priceAm;
+
+  MarketPrice({
+    required this.id,
+    required this.nameEn,
+    required this.nameAm,
+    required this.regionEn,
+    required this.regionAm,
+    required this.zoneEn,
+    required this.zoneAm,
+    required this.priceEn,
+    required this.priceAm,
+  });
+
+  factory MarketPrice.fromJson(Map<String, dynamic> json) {
+    return MarketPrice(
+      id: json['id'] is int ? json['id'] : int.parse(json['id'].toString()),
+      nameEn: json['name_en'] ?? '',
+      nameAm: json['name_am'] ?? '',
+      regionEn: json['region_en'] ?? '',
+      regionAm: json['region_am'] ?? '',
+      zoneEn: json['zone_en'] ?? '',
+      zoneAm: json['zone_am'] ?? '',
+      priceEn: json['price_en'] ?? '',
+      priceAm: json['price_am'] ?? '',
+    );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'name_en': nameEn,
+      'name_am': nameAm,
+      'region_en': regionEn,
+      'region_am': regionAm,
+      'zone_en': zoneEn,
+      'zone_am': zoneAm,
+      'price_en': priceEn,
+      'price_am': priceAm,
+    };
+  }
+}
+
+class MarketPriceProvider with ChangeNotifier {
+  List<MarketPrice> _prices = [];
+  bool _isLoading = false;
+
+  List<MarketPrice> get prices => _prices;
+  bool get isLoading => _isLoading;
+
+  Future<void> fetchPrices() async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final response = await ApiService.getMarketPrices();
+      if (response['success'] == true && response['data'] != null) {
+        final List<dynamic> data = response['data'];
+        _prices = data.map((json) => MarketPrice.fromJson(json)).toList();
+      }
+    } catch (e) {
+      debugPrint("Error fetching market prices: $e");
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<Map<String, dynamic>> postPrices(List<MarketPrice> newPrices) async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final List<Map<String, dynamic>> data = newPrices
+          .map((p) => p.toJson())
+          .toList();
+      final response = await ApiService.postMarketPrices(data);
+      if (response['success'] == true) {
+        await fetchPrices(); // Refresh list after posting
+      }
+      return response;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+}
