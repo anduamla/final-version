@@ -114,8 +114,7 @@ class LandingPage extends StatelessWidget {
                       children: [
                         TextSpan(
                           text:
-                              l10n.welcomeMessage.split(' ').take(3).join(' ') +
-                              ' ',
+                              '${l10n.welcomeMessage.split(' ').take(3).join(' ')} ',
                         ),
                         TextSpan(
                           text: l10n.welcomeMessage

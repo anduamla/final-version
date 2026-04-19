@@ -208,6 +208,33 @@ class ApiService {
   }
 
   // =====================
+  //  ADMIN: DELETE PRICE
+  // =====================
+  static Future<Map<String, dynamic>> deleteMarketPrice(int id) async {
+    try {
+      final uri = Uri.parse('$_baseUrl/admin/delete_market_price.php');
+      final response = await http
+          .post(
+            uri,
+            headers: {'Content-Type': 'application/json'},
+            body: json.encode({'id': id}),
+          )
+          .timeout(const Duration(seconds: 30));
+
+      if (response.statusCode == 200) {
+        return json.decode(response.body);
+      } else {
+        return {
+          'success': false,
+          'message': 'Server error: ${response.statusCode}',
+        };
+      }
+    } catch (e) {
+      return {'success': false, 'message': 'Connection failed: $e'};
+    }
+  }
+
+  // =====================
   //  MARKET: GET PRICES
   // =====================
   static Future<Map<String, dynamic>> getMarketPrices() async {
@@ -385,6 +412,66 @@ class ApiService {
               'sender_id': senderId.toString(),
               'receiver_id': receiverId.toString(),
               'message': message,
+            },
+          )
+          .timeout(const Duration(seconds: 30));
+
+      if (response.statusCode == 200) {
+        return json.decode(response.body);
+      } else {
+        return {
+          'success': false,
+          'message': 'Server error: ${response.statusCode}',
+        };
+      }
+    } catch (e) {
+      return {'success': false, 'message': 'Connection failed: $e'};
+    }
+  }
+
+  static Future<Map<String, dynamic>> editMessage({
+    required int messageId,
+    required int senderId,
+    required String newMessage,
+  }) async {
+    try {
+      final uri = Uri.parse('$_baseUrl/chat/edit_message.php');
+      final response = await http
+          .post(
+            uri,
+            body: {
+              'message_id': messageId.toString(),
+              'sender_id': senderId.toString(),
+              'new_message': newMessage,
+            },
+          )
+          .timeout(const Duration(seconds: 30));
+
+      if (response.statusCode == 200) {
+        return json.decode(response.body);
+      } else {
+        return {
+          'success': false,
+          'message': 'Server error: ${response.statusCode}',
+        };
+      }
+    } catch (e) {
+      return {'success': false, 'message': 'Connection failed: $e'};
+    }
+  }
+
+  static Future<Map<String, dynamic>> deleteMessage({
+    required int messageId,
+    required int senderId,
+  }) async {
+    try {
+      final uri = Uri.parse('$_baseUrl/chat/delete_message.php');
+      final response = await http
+          .post(
+            uri,
+            body: {
+              'message_id': messageId.toString(),
+              'sender_id': senderId.toString(),
             },
           )
           .timeout(const Duration(seconds: 30));

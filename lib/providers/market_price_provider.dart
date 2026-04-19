@@ -11,6 +11,7 @@ class MarketPrice {
   final String zoneAm;
   final String priceEn;
   final String priceAm;
+  final DateTime? createdAt;
 
   MarketPrice({
     required this.id,
@@ -22,6 +23,7 @@ class MarketPrice {
     required this.zoneAm,
     required this.priceEn,
     required this.priceAm,
+    this.createdAt,
   });
 
   factory MarketPrice.fromJson(Map<String, dynamic> json) {
@@ -35,6 +37,9 @@ class MarketPrice {
       zoneAm: json['zone_am'] ?? '',
       priceEn: json['price_en'] ?? '',
       priceAm: json['price_am'] ?? '',
+      createdAt: json['updated_at'] != null
+          ? DateTime.parse(json['updated_at'])
+          : null,
     );
   }
 
@@ -88,6 +93,22 @@ class MarketPriceProvider with ChangeNotifier {
       final response = await ApiService.postMarketPrices(data);
       if (response['success'] == true) {
         await fetchPrices(); // Refresh list after posting
+      }
+      return response;
+    } finally {
+      _isLoading = false;
+      notifyListeners();
+    }
+  }
+
+  Future<Map<String, dynamic>> deletePrice(int id) async {
+    _isLoading = true;
+    notifyListeners();
+
+    try {
+      final response = await ApiService.deleteMarketPrice(id);
+      if (response['success'] == true) {
+        await fetchPrices(); // Refresh list
       }
       return response;
     } finally {

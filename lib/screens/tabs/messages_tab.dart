@@ -3,16 +3,20 @@ import 'package:provider/provider.dart';
 import '../../providers/chat_provider.dart';
 import '../../providers/user_provider.dart';
 import '../../utils/app_colors.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import '../chat_screen.dart';
 
 class MessagesTab extends StatefulWidget {
-  const MessagesTab({super.key});
+  final Function(int, String)? onChatOpen;
+  const MessagesTab({super.key, this.onChatOpen});
 
   @override
   State<MessagesTab> createState() => _MessagesTabState();
 }
 
 class _MessagesTabState extends State<MessagesTab> {
+  String _searchQuery = '';
+
   @override
   void initState() {
     super.initState();
@@ -35,12 +39,19 @@ class _MessagesTabState extends State<MessagesTab> {
     final chatProvider = Provider.of<ChatProvider>(context);
     final user = Provider.of<UserProvider>(context).currentUser;
 
+    final filteredConversations = chatProvider.conversations.where((conv) {
+      final name = (conv['full_name'] ?? '').toString().toLowerCase();
+      final query = _searchQuery.toLowerCase();
+      return name.contains(query);
+    }).toList();
+
     return Column(
       children: [
         // Search & Filter Bar
         Padding(
           padding: const EdgeInsets.all(16.0),
           child: TextField(
+            onChanged: (value) => setState(() => _searchQuery = value),
             decoration: InputDecoration(
               hintText: 'ፈልግ... (Search...)',
               prefixIcon: const Icon(Icons.search),
@@ -58,7 +69,7 @@ class _MessagesTabState extends State<MessagesTab> {
         Expanded(
           child: chatProvider.isLoading
               ? const Center(child: CircularProgressIndicator())
-              : chatProvider.conversations.isEmpty
+              : filteredConversations.isEmpty
               ? _buildEmptyState()
               : RefreshIndicator(
                   onRefresh: () async {
@@ -67,10 +78,10 @@ class _MessagesTabState extends State<MessagesTab> {
                     }
                   },
                   child: ListView.separated(
-                    itemCount: chatProvider.conversations.length,
+                    itemCount: filteredConversations.length,
                     separatorBuilder: (_, __) => const Divider(height: 1),
                     itemBuilder: (context, index) {
-                      final conv = chatProvider.conversations[index];
+                      final conv = filteredConversations[index];
                       return ListTile(
                         leading: CircleAvatar(
                           backgroundColor: AppColors.primaryGreen.withOpacity(
@@ -100,15 +111,22 @@ class _MessagesTabState extends State<MessagesTab> {
                           ),
                         ),
                         onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => ChatScreen(
-                                otherUserId: int.parse(conv['id'].toString()),
-                                otherUserName: conv['full_name'],
+                          if (kIsWeb && widget.onChatOpen != null) {
+                            widget.onChatOpen!(
+                              int.parse(conv['id'].toString()),
+                              conv['full_name'],
+                            );
+                          } else {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => ChatScreen(
+                                  otherUserId: int.parse(conv['id'].toString()),
+                                  otherUserName: conv['full_name'],
+                                ),
                               ),
-                            ),
-                          );
+                            );
+                          }
                         },
                       );
                     },

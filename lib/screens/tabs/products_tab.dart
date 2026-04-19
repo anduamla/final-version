@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobile_app/l10n/app_localizations.dart';
-import '../../utils/app_colors.dart';
 import '../../providers/user_provider.dart';
 import '../../services/api_service.dart';
 import '../../providers/product_provider.dart';
 import '../../models/product.dart';
 import '../product_detail_screen.dart';
+import '../chat_screen.dart';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 class ProductsTab extends StatefulWidget {
-  const ProductsTab({super.key});
+  final Function(int, String, [Product?])? onChatOpen;
+  final Function(Product)? onProductOpen;
+  const ProductsTab({super.key, this.onChatOpen, this.onProductOpen});
 
   @override
   State<ProductsTab> createState() => _ProductsTabState();
@@ -17,6 +21,7 @@ class ProductsTab extends StatefulWidget {
 
 class _ProductsTabState extends State<ProductsTab> {
   String _searchQuery = '';
+  String _selectedCategory = 'All'; // Default category
 
   @override
   void initState() {
@@ -30,12 +35,15 @@ class _ProductsTabState extends State<ProductsTab> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final productProvider = Provider.of<ProductProvider>(context);
-
     final currentUser = Provider.of<UserProvider>(context).currentUser;
 
     final filteredProducts = productProvider.products.where((p) {
-      // Don't show current user's products in the general products tab
       if (currentUser != null && p.userId == currentUser.id) return false;
+
+      // Category filter
+      if (_selectedCategory != 'All' && p.category != _selectedCategory) {
+        return false;
+      }
 
       final nameLower = p.name.toLowerCase();
       final categoryLower = p.category.toLowerCase();
@@ -45,56 +53,72 @@ class _ProductsTabState extends State<ProductsTab> {
     }).toList();
 
     return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Search & Filter Bar
+        // Search & Filter Bar (Design Match & Responsive)
         Padding(
-          padding: const EdgeInsets.all(16.0),
-          child: Row(
-            children: [
-              Expanded(
-                child: TextField(
-                  onChanged: (value) => setState(() => _searchQuery = value),
-                  decoration: InputDecoration(
-                    hintText: '${l10n.searchProducts}...',
-                    prefixIcon: const Icon(Icons.search),
-                    filled: true,
-                    fillColor: Colors.grey.withAlpha(25),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(12),
-                      borderSide: BorderSide.none,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(width: 12),
-              Container(
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.borderLight),
-                ),
-                child: const Icon(
-                  Icons.filter_list,
-                  color: AppColors.textPrimary,
-                ),
-              ),
-            ],
-          ),
-        ),
-
-        // Title
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          child: Row(
+          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
+          child: Wrap(
+            spacing: 16,
+            runSpacing: 16,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            alignment: WrapAlignment.spaceBetween,
             children: [
               Text(
-                '${l10n.products} (${l10n.availableProducts})',
+                l10n.products,
                 style: const TextStyle(
-                  fontSize: 18,
+                  fontSize: 28,
                   fontWeight: FontWeight.bold,
-                  color: AppColors.textPrimary,
+                  color: Colors.black,
                 ),
+              ),
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: kIsWeb ? 250 : 200,
+                    height: 45,
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(25),
+                      border: Border.all(color: Colors.grey[300]!),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: TextField(
+                        onChanged: (value) =>
+                            setState(() => _searchQuery = value),
+                        decoration: InputDecoration(
+                          hintText: 'Search products...',
+                          border: InputBorder.none,
+                          hintStyle: TextStyle(color: Colors.grey[400]),
+                          isDense: true,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  ElevatedButton(
+                    onPressed: () {},
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF00C853),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(25),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 12,
+                      ),
+                    ),
+                    child: const Text(
+                      'Search',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -105,238 +129,167 @@ class _ProductsTabState extends State<ProductsTab> {
           child: productProvider.isLoading
               ? const Center(child: CircularProgressIndicator())
               : filteredProducts.isEmpty
-              ? Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Icon(
-                        Icons.shopping_basket_outlined,
-                        size: 64,
-                        color: Colors.grey,
-                      ),
-                      const SizedBox(height: 16),
-                      Text(
-                        _searchQuery.isEmpty
-                            ? l10n.noProductsFound
-                            : l10n.noResultsFoundFor(_searchQuery),
-                        style: TextStyle(color: Colors.grey[600]),
-                      ),
-                    ],
-                  ),
-                )
+              ? Center(child: Text(l10n.noProductsFound))
               : RefreshIndicator(
                   onRefresh: () => productProvider.fetchProducts(),
-                  child: GridView.builder(
-                    padding: const EdgeInsets.all(16),
-                    gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: 2,
-                          childAspectRatio: 0.62,
-                          crossAxisSpacing: 16,
-                          mainAxisSpacing: 16,
+                  child: kIsWeb
+                      ? LayoutBuilder(
+                          builder: (context, constraints) {
+                            int crossAxisCount = 4;
+                            if (constraints.maxWidth < 650) {
+                              crossAxisCount = 1;
+                            } else if (constraints.maxWidth < 950) {
+                              crossAxisCount = 2;
+                            } else if (constraints.maxWidth < 1300) {
+                              crossAxisCount = 3;
+                            } else {
+                              crossAxisCount = 4;
+                            }
+
+                            // Adjust childAspectRatio based on column count for readability
+                            double ratio = 0.85; // Increased from 0.72
+                            if (crossAxisCount == 1)
+                              ratio = 1.45; // Increased from 1.35
+                            if (crossAxisCount == 2)
+                              ratio = 1.0; // Increased from 0.85
+
+                            return GridView.builder(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 24,
+                              ),
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: crossAxisCount,
+                                    childAspectRatio: ratio,
+                                    crossAxisSpacing: 20,
+                                    mainAxisSpacing: 20,
+                                  ),
+                              itemCount: filteredProducts.length,
+                              itemBuilder: (context, index) =>
+                                  _buildWebProductCard(
+                                    context,
+                                    filteredProducts[index],
+                                  ),
+                            );
+                          },
+                        )
+                      : ListView.builder(
+                          padding: const EdgeInsets.all(16),
+                          itemCount: filteredProducts.length,
+                          itemBuilder: (context, index) =>
+                              _buildMobileProductCard(
+                                context,
+                                filteredProducts[index],
+                              ),
                         ),
-                    itemCount: filteredProducts.length,
-                    itemBuilder: (context, index) {
-                      final product = filteredProducts[index];
-                      return _buildProductCard(context, product);
-                    },
-                  ),
                 ),
         ),
       ],
     );
   }
 
-  Widget _buildProductCard(BuildContext context, Product product) {
-    final String imageBase = ApiService.imageBaseUrl;
-    final String fullImageUrl = '$imageBase${product.imagePath}';
-
-    // Debug print for images (optional, helps find path issues)
-    debugPrint("Loading product image: $fullImageUrl");
-
+  Widget _buildWebProductCard(BuildContext context, Product product) {
+    final String fullImageUrl =
+        '${ApiService.imageBaseUrl}${product.imagePath}';
     return Container(
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(12),
+        borderRadius: BorderRadius.circular(15),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.05),
-            blurRadius: 8,
-            offset: const Offset(0, 2),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
           ),
         ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Image Section
-          Expanded(
-            child: Stack(
-              children: [
-                ClipRRect(
-                  borderRadius: const BorderRadius.vertical(
-                    top: Radius.circular(12),
-                  ),
-                  child: product.imagePath != null
-                      ? Image.network(
-                          fullImageUrl,
-                          width: double.infinity,
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) {
-                            debugPrint("Image failed: $fullImageUrl");
-                            return _buildPlaceholderImage();
-                          },
-                        )
-                      : _buildPlaceholderImage(),
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Container(
+              height: 110,
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: Colors.grey[100],
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(10),
+                child: Image.network(
+                  fullImageUrl,
+                  fit: BoxFit.contain,
+                  errorBuilder: (_, __, ___) =>
+                      const Icon(Icons.image, size: 40),
                 ),
-                // Indicator Dot (Top Left)
-                Positioned(
-                  top: 8,
-                  left: 8,
-                  child: Container(
-                    width: 10,
-                    height: 10,
-                    decoration: const BoxDecoration(
-                      color: Colors.green,
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
-
-          // Details Section
           Padding(
-            padding: const EdgeInsets.all(10.0),
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        product.name,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 13,
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 2,
-                      ),
-                      color: Colors.grey[100],
-                      child: Text(
-                        product.category,
-                        style: TextStyle(color: Colors.grey[600], fontSize: 9),
-                      ),
-                    ),
-                  ],
+                Text(
+                  product.name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Colors.black,
+                  ),
+                ),
+                const Text(
+                  "Short description",
+                  style: TextStyle(color: Colors.grey, fontSize: 12),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  product.zone ?? "",
-                  style: TextStyle(color: Colors.grey[500], fontSize: 11),
+                  "${product.price.toStringAsFixed(0)} ብር",
+                  style: const TextStyle(
+                    color: Color.fromARGB(255, 43, 49, 152),
+                    fontWeight: FontWeight.bold,
+                    fontSize: 18,
+                  ),
                 ),
-                const SizedBox(height: 8),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          "${product.price.toStringAsFixed(0)} ብር",
-                          style: const TextStyle(
-                            color: Color(0xFF27AE60),
-                            fontWeight: FontWeight.bold,
-                            fontSize: 18,
-                          ),
-                        ),
-                        Text(
-                          "በ${product.unit}",
-                          style: TextStyle(
-                            color: Colors.grey[600],
-                            fontSize: 11,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        const Text(
-                          "FARMER",
-                          style: TextStyle(
-                            color: Colors.grey,
-                            fontSize: 9,
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                        Text(
-                          product.owner?.fullName ?? "Seller",
-                          style: TextStyle(
-                            color: Colors.grey[700],
-                            fontSize: 11,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(
-                      child: ElevatedButton(
-                        onPressed: () => Navigator.push(
+                const SizedBox(height: 10),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton(
+                    onPressed: () {
+                      if (kIsWeb && widget.onProductOpen != null) {
+                        widget.onProductOpen!(product);
+                      } else {
+                        Navigator.push(
                           context,
                           MaterialPageRoute(
-                            builder: (_) =>
-                                ProductDetailScreen(product: product),
+                            builder: (_) => ProductDetailScreen(
+                              product: product,
+                              onChatOpen: widget.onChatOpen,
+                            ),
                           ),
-                        ),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF27AE60),
-                          foregroundColor: Colors.white,
-                          padding: const EdgeInsets.symmetric(vertical: 8),
-                          elevation: 0,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(4),
-                          ),
-                        ),
-                        child: const Text(
-                          'ORDER',
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 12,
-                          ),
-                        ),
+                        );
+                      }
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color.fromARGB(255, 46, 33, 148),
+                      elevation: 0,
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
                       ),
                     ),
-                    const SizedBox(width: 8),
-                    Container(
-                      height: 36,
-                      width: 36,
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.grey[300]!),
-                        shape: BoxShape.circle,
-                      ),
-                      child: IconButton(
-                        icon: const Icon(Icons.chat_bubble_outline, size: 16),
-                        onPressed: () {}, // Future: Open chat
-                        padding: EdgeInsets.zero,
-                        color: Colors.grey[700],
+                    child: const Text(
+                      'Order',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
                       ),
                     ),
-                  ],
+                  ),
                 ),
               ],
             ),
@@ -346,12 +299,198 @@ class _ProductsTabState extends State<ProductsTab> {
     );
   }
 
-  Widget _buildPlaceholderImage() {
+  Widget _buildMobileProductCard(BuildContext context, Product product) {
+    final String fullImageUrl =
+        '${ApiService.imageBaseUrl}${product.imagePath}';
     return Container(
-      height: 180,
-      width: double.infinity,
-      color: Colors.grey.withAlpha(51),
-      child: const Icon(Icons.image, size: 50, color: Colors.grey),
+      margin: const EdgeInsets.only(bottom: 20),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(25),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Stack(
+            children: [
+              ClipRRect(
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(25),
+                ),
+                child: Image.network(
+                  fullImageUrl,
+                  width: double.infinity,
+                  height: 200,
+                  fit: BoxFit.cover,
+                  errorBuilder: (_, __, ___) =>
+                      Container(height: 200, color: Colors.grey[200]),
+                ),
+              ),
+              Positioned(
+                top: 12,
+                right: 12,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 4,
+                  ),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(15),
+                  ),
+                  child: const Text(
+                    'እህል',
+                    style: TextStyle(
+                      color: Color.fromARGB(255, 33, 25, 145),
+                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      product.name,
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        Text(
+                          "${product.price.toStringAsFixed(0)} ብር",
+                          style: const TextStyle(
+                            color: Color.fromARGB(255, 30, 39, 138),
+                            fontWeight: FontWeight.bold,
+                            fontSize: 18,
+                          ),
+                        ),
+                        Text(
+                          product.unit,
+                          style: TextStyle(
+                            color: Colors.grey[600],
+                            fontSize: 12,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                Row(
+                  children: [
+                    const Icon(Icons.location_on, color: Colors.pink, size: 16),
+                    const SizedBox(width: 4),
+                    Text(
+                      product.region ?? "Addis Ababa",
+                      style: TextStyle(color: Colors.grey[600], fontSize: 14),
+                    ),
+                    const SizedBox(width: 16),
+                    const Icon(
+                      Icons.inventory_2,
+                      color: Colors.brown,
+                      size: 16,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      "${product.quantity} ኩንታል",
+                      style: TextStyle(color: Colors.grey[600], fontSize: 14),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    Expanded(
+                      child: ElevatedButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => ProductDetailScreen(
+                                product: product,
+                                onChatOpen: widget.onChatOpen,
+                              ),
+                            ),
+                          );
+                        },
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: const Color(0xFF27AE60),
+                          padding: const EdgeInsets.symmetric(vertical: 14),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                        ),
+                        child: const Text(
+                          'order',
+                          style: TextStyle(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    InkWell(
+                      onTap: () {
+                        if (widget.onChatOpen != null) {
+                          widget.onChatOpen!(
+                            product.userId,
+                            product.owner?.fullName ?? 'Seller',
+                            product,
+                          );
+                        } else {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => ChatScreen(
+                                otherUserId: product.userId,
+                                otherUserName:
+                                    product.owner?.fullName ?? 'Seller',
+                                product: product,
+                              ),
+                            ),
+                          );
+                        }
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Colors.grey[300]!),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(
+                          Icons.chat_bubble_outline,
+                          color: Colors.grey[400],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

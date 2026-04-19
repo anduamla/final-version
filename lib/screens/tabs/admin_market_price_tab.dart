@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobile_app/l10n/app_localizations.dart';
+import 'package:ethiopian_datetime/ethiopian_datetime.dart';
 import '../../providers/market_price_provider.dart';
 import '../../utils/app_colors.dart';
 
@@ -234,6 +235,8 @@ class _AdminMarketPriceTabState extends State<AdminMarketPriceTab> {
 
   Widget _buildRecentTable(AppLocalizations l10n, List<MarketPrice> prices) {
     if (prices.isEmpty) return Center(child: Text(l10n.noDataPosted));
+
+    // Optional: grouping here as well? The user asked for it in HomeTab, but let's at least show the date here.
     return Container(
       width: double.infinity,
       decoration: BoxDecoration(
@@ -245,28 +248,71 @@ class _AdminMarketPriceTabState extends State<AdminMarketPriceTab> {
         child: DataTable(
           headingRowColor: WidgetStateProperty.all(Colors.grey[200]),
           columns: [
+            DataColumn(label: Text(l10n.dateLabel)),
             DataColumn(label: Text(l10n.productNameHeader)),
             DataColumn(label: Text('${l10n.productNameHeader} (AM)')),
             DataColumn(label: Text(l10n.regionHeader)),
-            DataColumn(label: Text('${l10n.regionHeader} (AM)')),
             DataColumn(label: Text(l10n.priceHeader)),
-            DataColumn(label: Text('${l10n.priceHeader} (AM)')),
+            const DataColumn(label: Text('Action')),
           ],
-          rows: prices
-              .map(
-                (p) => DataRow(
-                  cells: [
-                    DataCell(Text(p.nameEn)),
-                    DataCell(Text(p.nameAm)),
-                    DataCell(Text(p.regionEn)),
-                    DataCell(Text(p.regionAm)),
-                    DataCell(Text(p.priceEn)),
-                    DataCell(Text(p.priceAm)),
-                  ],
+          rows: prices.map((p) {
+            String dateStr = "---";
+            if (p.createdAt != null) {
+              final ethiopianDate = p.createdAt!.convertToEthiopian();
+              dateStr =
+                  "${ethiopianDate.day}/${ethiopianDate.month}/${ethiopianDate.year}";
+            }
+            return DataRow(
+              cells: [
+                DataCell(Text(dateStr)),
+                DataCell(Text(p.nameEn)),
+                DataCell(Text(p.nameAm)),
+                DataCell(Text(p.regionEn)),
+                DataCell(Text(p.priceEn)),
+                DataCell(
+                  IconButton(
+                    icon: const Icon(Icons.delete, color: Colors.red, size: 20),
+                    onPressed: () => _confirmDelete(p.id),
+                  ),
                 ),
-              )
-              .toList(),
+              ],
+            );
+          }).toList(),
         ),
+      ),
+    );
+  }
+
+  void _confirmDelete(int id) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text("Delete Entry"),
+        content: const Text(
+          "Are you sure you want to delete this market price entry?",
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text("Cancel"),
+          ),
+          TextButton(
+            onPressed: () async {
+              Navigator.pop(context);
+              final provider = Provider.of<MarketPriceProvider>(
+                context,
+                listen: false,
+              );
+              final res = await provider.deletePrice(id);
+              if (mounted) {
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(res['message'])));
+              }
+            },
+            child: const Text("Delete", style: TextStyle(color: Colors.red)),
+          ),
+        ],
       ),
     );
   }

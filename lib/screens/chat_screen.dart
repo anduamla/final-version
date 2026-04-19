@@ -6,18 +6,23 @@ import '../providers/chat_provider.dart';
 import '../providers/user_provider.dart';
 import '../utils/app_colors.dart';
 import '../models/product.dart';
+import '../models/message.dart';
 import '../providers/product_provider.dart';
 
 class ChatScreen extends StatefulWidget {
   final int otherUserId;
   final String otherUserName;
   final Product? product;
+  final bool isInline;
+  final VoidCallback? onBack;
 
   const ChatScreen({
     super.key,
     required this.otherUserId,
     required this.otherUserName,
     this.product,
+    this.isInline = false,
+    this.onBack,
   });
 
   @override
@@ -117,54 +122,73 @@ class _ChatScreenState extends State<ChatScreen> {
     final currentUser = Provider.of<UserProvider>(context).currentUser;
     final l10n = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(widget.otherUserName),
-            const Text(
-              'Online',
-              style: TextStyle(fontSize: 12, color: Colors.white70),
-            ),
-          ],
-        ),
-        backgroundColor: AppColors.primaryGreen,
-        foregroundColor: Colors.white,
-      ),
-      body: Column(
-        children: [
-          if (widget.product != null) _buildProductHeader(l10n),
-          Expanded(
-            child: chatProvider.messages.isEmpty
-                ? Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          Icons.chat_bubble_outline,
-                          size: 48,
-                          color: Colors.grey[300],
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          l10n.noProductsFound,
-                        ), // Reusing or could add specialized message
-                      ],
+    final content = Column(
+      children: [
+        if (widget.isInline)
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            color: const Color.fromARGB(255, 35, 42, 139),
+            child: Row(
+              children: [
+                if (widget.onBack != null)
+                  IconButton(
+                    icon: const Icon(Icons.arrow_back, color: Colors.white),
+                    onPressed: widget.onBack,
+                  ),
+                const SizedBox(width: 8),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.otherUserName,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 16,
+                      ),
                     ),
-                  )
-                : ListView.builder(
-                    controller: _scrollController,
-                    padding: const EdgeInsets.all(16),
-                    itemCount: chatProvider.messages.length,
-                    itemBuilder: (context, index) {
-                      final msg = chatProvider.messages[index];
-                      final isMe = msg.senderId == currentUser?.id;
+                    const Text(
+                      'Online',
+                      style: TextStyle(fontSize: 12, color: Colors.white70),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        if (widget.product != null) _buildProductHeader(l10n),
+        Expanded(
+          child: chatProvider.messages.isEmpty
+              ? Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(
+                        Icons.chat_bubble_outline,
+                        size: 48,
+                        color: Colors.grey[300],
+                      ),
+                      const SizedBox(height: 16),
+                      Text(l10n.noProductsFound),
+                    ],
+                  ),
+                )
+              : ListView.builder(
+                  controller: _scrollController,
+                  padding: const EdgeInsets.all(16),
+                  itemCount: chatProvider.messages.length,
+                  itemBuilder: (context, index) {
+                    final msg = chatProvider.messages[index];
+                    final isMe = msg.senderId == currentUser?.id;
 
-                      return Align(
-                        alignment: isMe
-                            ? Alignment.centerRight
-                            : Alignment.centerLeft,
+                    return Align(
+                      alignment: isMe
+                          ? Alignment.centerRight
+                          : Alignment.centerLeft,
+                      child: GestureDetector(
+                        onLongPress: isMe
+                            ? () => _showMessageOptions(msg)
+                            : null,
                         child: Container(
                           margin: const EdgeInsets.symmetric(vertical: 4),
                           padding: const EdgeInsets.symmetric(
@@ -186,21 +210,165 @@ class _ChatScreenState extends State<ChatScreen> {
                                   : const Radius.circular(16),
                             ),
                           ),
-                          child: Text(
-                            msg.content,
-                            style: TextStyle(
-                              color: isMe ? Colors.white : Colors.black87,
-                            ),
+                          child: Column(
+                            crossAxisAlignment: isMe
+                                ? CrossAxisAlignment.end
+                                : CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                msg.content,
+                                style: TextStyle(
+                                  color: isMe ? Colors.white : Colors.black87,
+                                  fontSize: 16,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Text(
+                                '${msg.sentAt.hour.toString().padLeft(2, '0')}:${msg.sentAt.minute.toString().padLeft(2, '0')}',
+                                style: TextStyle(
+                                  fontSize: 10,
+                                  color: isMe ? Colors.white70 : Colors.black54,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      );
-                    },
-                  ),
+                      ),
+                    );
+                  },
+                ),
+        ),
+        _buildInput(l10n),
+      ],
+    );
+
+    if (widget.isInline) return content;
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(widget.otherUserName),
+            const Text(
+              'Online',
+              style: TextStyle(fontSize: 12, color: Colors.white70),
+            ),
+          ],
+        ),
+        backgroundColor: AppColors.primaryGreen,
+        foregroundColor: Colors.white,
+      ),
+      body: content,
+    );
+  }
+
+  void _showMessageOptions(Message msg) {
+    showModalBottomSheet(
+      context: context,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (context) {
+        return SafeArea(
+          child: Wrap(
+            children: [
+              ListTile(
+                leading: const Icon(Icons.edit, color: Colors.blue),
+                title: const Text('Edit Message'),
+                onTap: () {
+                  Navigator.pop(context);
+                  _showEditDialog(msg);
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.delete, color: Colors.red),
+                title: const Text('Delete Message'),
+                onTap: () {
+                  Navigator.pop(context);
+                  _deleteMessage(msg);
+                },
+              ),
+            ],
           ),
-          _buildInput(l10n),
+        );
+      },
+    );
+  }
+
+  void _showEditDialog(Message msg) {
+    final editController = TextEditingController(text: msg.content);
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: const Text('Edit Message'),
+          content: TextField(
+            controller: editController,
+            decoration: const InputDecoration(
+              border: OutlineInputBorder(),
+              hintText: 'Enter new message',
+            ),
+            maxLines: null,
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: const Text('Cancel'),
+            ),
+            ElevatedButton(
+              onPressed: () async {
+                final newText = editController.text.trim();
+                if (newText.isNotEmpty && newText != msg.content) {
+                  Navigator.pop(context);
+                  await Provider.of<ChatProvider>(
+                    context,
+                    listen: false,
+                  ).editMessage(
+                    messageId: msg.id,
+                    senderId: msg.senderId,
+                    receiverId: msg.receiverId,
+                    newText: newText,
+                  );
+                } else {
+                  Navigator.pop(context);
+                }
+              },
+              child: const Text('Save'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  void _deleteMessage(Message msg) async {
+    final confirm = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Delete Message'),
+        content: const Text('Are you sure you want to delete this message?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Delete', style: TextStyle(color: Colors.red)),
+          ),
         ],
       ),
     );
+
+    if (confirm == true) {
+      if (!mounted) return;
+      await Provider.of<ChatProvider>(context, listen: false).deleteMessage(
+        messageId: msg.id,
+        senderId: msg.senderId,
+        receiverId: msg.receiverId,
+      );
+    }
   }
 
   Widget _buildProductHeader(AppLocalizations l10n) {

@@ -59,6 +59,7 @@
   "activityLogs": "የእንቅስቃሴ ምዝግብ ማስታወሻዎች",
   "productName": "የምርት ስም",
   "post": "ለጥፍ",
+  "dateLabel": "ቀን",
   "recentDayMarketPriceList": "የቅርብ ጊዜ የገበያ ዋጋ ዝርዝር",
   "welcomeBack": "እንኳን ደህና ተመለሱ",
   "enterDetailsAccess": "ወደ መለያዎ ለመግባት ዝርዝሮችዎን ያስገቡ",
@@ -181,5 +182,32 @@
   "kg": "ኪሎ",
   "quintal": "ኩንታል",
   "liter": "ሊትር",
-  "piece": "ፍሬ"
+  "piece": "ፍሬ",
+  "requestTransporter": "የመጓጓዣ ጥያቄ ለ {name}",
+  "@requestTransporter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "startLocation": "መነሻ ቦታ",
+  "startLocationHint": "ለምሳሌ፦ እኔ እርሻ፣ ጎንደር",
+  "destination": "መድረሻ ቦታ",
+  "destinationHint": "ለምሳሌ፦ አዲስ አበባ ገበያ",
+  "pleaseFillAllFields": "እባክዎ ሁሉንም መስኮች ይሙሉ",
+  "sendRequest": "ጥያቄ ይላኩ",
+  "transportRequestMessage": "🚛 *የመጓጓዣ ጥያቄ*\n📍 ከመነሻ: {start}\n🏁 ወደ መድረሻ: {dest}\n📦 መጠን: {amount} {unit}\n\nእባክዎ ዋጋዎን እና ስምምነትዎን ይመልሱ።",
+  "@transportRequestMessage": {
+    "placeholders": {
+      "start": { "type": "String" },
+      "dest": { "type": "String" },
+      "amount": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "transactionHistory": "የግብይት ታሪክ",
+  "noTransactionsFound": "ምንም ግብይት አልተገኘም።",
+  "totalBought": "የተገዛበት ጠቅላላ",
+  "totalSold": "የተሸጠበት ጠቅላላ"
 }

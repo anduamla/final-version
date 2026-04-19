@@ -305,6 +305,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get post => 'Post';
 
   @override
+  String get dateLabel => 'Date';
+
+  @override
   String get recentDayMarketPriceList => 'Recent Day Market Price List';
 
   @override
@@ -480,4 +483,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get piece => 'Piece';
+
+  @override
+  String requestTransporter(String name) {
+    return 'Request $name';
+  }
+
+  @override
+  String get startLocation => 'Start Location';
+
+  @override
+  String get startLocationHint => 'e.g. My Farm, Gondar';
+
+  @override
+  String get destination => 'Destination';
+
+  @override
+  String get destinationHint => 'e.g. Addis Ababa Market';
+
+  @override
+  String get pleaseFillAllFields => 'Please fill all fields';
+
+  @override
+  String get sendRequest => 'Send Request';
+
+  @override
+  String transportRequestMessage(
+    String start,
+    String dest,
+    String amount,
+    String unit,
+  ) {
+    return '🚛 *TRANSPORT REQUEST*\n📍 From: $start\n🏁 To: $dest\n📦 Amount: $amount $unit\n\nPlease reply with your price and agreement.';
+  }
+
+  @override
+  String get transactionHistory => 'Transaction History';
+
+  @override
+  String get noTransactionsFound => 'No transactions found.';
+
+  @override
+  String get totalBought => 'Total Bought';
+
+  @override
+  String get totalSold => 'Total Sold';
 }

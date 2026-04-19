@@ -299,6 +299,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get post => 'ለጥፍ';
 
   @override
+  String get dateLabel => 'ቀን';
+
+  @override
   String get recentDayMarketPriceList => 'የቅርብ ጊዜ የገበያ ዋጋ ዝርዝር';
 
   @override
@@ -474,4 +477,49 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get piece => 'ፍሬ';
+
+  @override
+  String requestTransporter(String name) {
+    return 'የመጓጓዣ ጥያቄ ለ $name';
+  }
+
+  @override
+  String get startLocation => 'መነሻ ቦታ';
+
+  @override
+  String get startLocationHint => 'ለምሳሌ፦ እኔ እርሻ፣ ጎንደር';
+
+  @override
+  String get destination => 'መድረሻ ቦታ';
+
+  @override
+  String get destinationHint => 'ለምሳሌ፦ አዲስ አበባ ገበያ';
+
+  @override
+  String get pleaseFillAllFields => 'እባክዎ ሁሉንም መስኮች ይሙሉ';
+
+  @override
+  String get sendRequest => 'ጥያቄ ይላኩ';
+
+  @override
+  String transportRequestMessage(
+    String start,
+    String dest,
+    String amount,
+    String unit,
+  ) {
+    return '🚛 *የመጓጓዣ ጥያቄ*\n📍 ከመነሻ: $start\n🏁 ወደ መድረሻ: $dest\n📦 መጠን: $amount $unit\n\nእባክዎ ዋጋዎን እና ስምምነትዎን ይመልሱ።';
+  }
+
+  @override
+  String get transactionHistory => 'የግብይት ታሪክ';
+
+  @override
+  String get noTransactionsFound => 'ምንም ግብይት አልተገኘም።';
+
+  @override
+  String get totalBought => 'የተገዛበት ጠቅላላ';
+
+  @override
+  String get totalSold => 'የተሸጠበት ጠቅላላ';
 }

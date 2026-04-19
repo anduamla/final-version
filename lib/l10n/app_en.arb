@@ -106,6 +106,7 @@
   "activityLogs": "Activity Logs",
   "productName": "Product Name",
   "post": "Post",
+  "dateLabel": "Date",
   "recentDayMarketPriceList": "Recent Day Market Price List",
   "noProductsFound": "No products found",
   "noResultsFoundFor": "No results for \"{query}\"",
@@ -180,5 +181,32 @@
   "kg": "kg",
   "quintal": "Quintal",
   "liter": "Liter",
-  "piece": "Piece"
+  "piece": "Piece",
+  "requestTransporter": "Request {name}",
+  "@requestTransporter": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "startLocation": "Start Location",
+  "startLocationHint": "e.g. My Farm, Gondar",
+  "destination": "Destination",
+  "destinationHint": "e.g. Addis Ababa Market",
+  "pleaseFillAllFields": "Please fill all fields",
+  "sendRequest": "Send Request",
+  "transportRequestMessage": "🚛 *TRANSPORT REQUEST*\n📍 From: {start}\n🏁 To: {dest}\n📦 Amount: {amount} {unit}\n\nPlease reply with your price and agreement.",
+  "@transportRequestMessage": {
+    "placeholders": {
+      "start": { "type": "String" },
+      "dest": { "type": "String" },
+      "amount": { "type": "String" },
+      "unit": { "type": "String" }
+    }
+  },
+  "transactionHistory": "Transaction History",
+  "noTransactionsFound": "No transactions found.",
+  "totalBought": "Total Bought",
+  "totalSold": "Total Sold"
 }

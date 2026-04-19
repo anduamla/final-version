@@ -49,6 +49,7 @@ class _TransportTabState extends State<TransportTab> {
           padding: const EdgeInsets.all(16.0),
           child: TextField(
             controller: _searchController,
+            onChanged: (_) => _fetchTransporters(),
             decoration: InputDecoration(
               hintText: 'Search by Zone...',
               prefixIcon: const Icon(Icons.search),

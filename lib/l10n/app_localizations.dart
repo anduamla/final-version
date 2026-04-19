@@ -638,6 +638,12 @@ abstract class AppLocalizations {
   /// **'Post'**
   String get post;
 
+  /// No description provided for @dateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get dateLabel;
+
   /// No description provided for @recentDayMarketPriceList.
   ///
   /// In en, this message translates to:
@@ -979,6 +985,83 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Piece'**
   String get piece;
+
+  /// No description provided for @requestTransporter.
+  ///
+  /// In en, this message translates to:
+  /// **'Request {name}'**
+  String requestTransporter(String name);
+
+  /// No description provided for @startLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Location'**
+  String get startLocation;
+
+  /// No description provided for @startLocationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. My Farm, Gondar'**
+  String get startLocationHint;
+
+  /// No description provided for @destination.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get destination;
+
+  /// No description provided for @destinationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Addis Ababa Market'**
+  String get destinationHint;
+
+  /// No description provided for @pleaseFillAllFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill all fields'**
+  String get pleaseFillAllFields;
+
+  /// No description provided for @sendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Request'**
+  String get sendRequest;
+
+  /// No description provided for @transportRequestMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'🚛 *TRANSPORT REQUEST*\n📍 From: {start}\n🏁 To: {dest}\n📦 Amount: {amount} {unit}\n\nPlease reply with your price and agreement.'**
+  String transportRequestMessage(
+    String start,
+    String dest,
+    String amount,
+    String unit,
+  );
+
+  /// No description provided for @transactionHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction History'**
+  String get transactionHistory;
+
+  /// No description provided for @noTransactionsFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions found.'**
+  String get noTransactionsFound;
+
+  /// No description provided for @totalBought.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Bought'**
+  String get totalBought;
+
+  /// No description provided for @totalSold.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Sold'**
+  String get totalSold;
 }
 
 class _AppLocalizationsDelegate

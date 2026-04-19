@@ -64,6 +64,46 @@ class ChatProvider with ChangeNotifier {
     }
   }
 
+  Future<Map<String, dynamic>> editMessage({
+    required int messageId,
+    required int senderId,
+    required int receiverId,
+    required String newText,
+  }) async {
+    try {
+      final response = await ApiService.editMessage(
+        messageId: messageId,
+        senderId: senderId,
+        newMessage: newText,
+      );
+      if (response['success'] == true) {
+        await fetchMessages(senderId, receiverId);
+      }
+      return response;
+    } catch (e) {
+      return {'success': false, 'message': e.toString()};
+    }
+  }
+
+  Future<Map<String, dynamic>> deleteMessage({
+    required int messageId,
+    required int senderId,
+    required int receiverId,
+  }) async {
+    try {
+      final response = await ApiService.deleteMessage(
+        messageId: messageId,
+        senderId: senderId,
+      );
+      if (response['success'] == true) {
+        await fetchMessages(senderId, receiverId);
+      }
+      return response;
+    } catch (e) {
+      return {'success': false, 'message': e.toString()};
+    }
+  }
+
   Future<void> fetchConversations(int userId) async {
     _isLoading = true;
     notifyListeners();

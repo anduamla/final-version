@@ -4,18 +4,22 @@ import '../../providers/product_provider.dart';
 import 'package:mobile_app/l10n/app_localizations.dart';
 import '../../providers/user_provider.dart';
 import '../../services/api_service.dart';
+import '../../models/product.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import '../product_detail_screen.dart';
 
 class MyStockTab extends StatelessWidget {
-  const MyStockTab({super.key});
+  final Function(Product)? onProductOpen;
+  const MyStockTab({super.key, this.onProductOpen});
 
   @override
   Widget build(BuildContext context) {
     final user = Provider.of<UserProvider>(context).currentUser;
     final productProvider = Provider.of<ProductProvider>(context);
 
-    if (user == null)
+    if (user == null) {
       return Center(child: Text(AppLocalizations.of(context)!.pleaseLogin));
+    }
 
     final myProducts = productProvider.userProducts(user.id);
 
@@ -90,12 +94,19 @@ class MyStockTab extends StatelessWidget {
                         '${product.quantity} ${product.unit} @ ${product.price} ብር',
                       ),
                       trailing: const Icon(Icons.chevron_right),
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => ProductDetailScreen(product: product),
-                        ),
-                      ),
+                      onTap: () {
+                        if (kIsWeb && onProductOpen != null) {
+                          onProductOpen!(product);
+                        } else {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) =>
+                                  ProductDetailScreen(product: product),
+                            ),
+                          );
+                        }
+                      },
                     );
                   },
                 ),

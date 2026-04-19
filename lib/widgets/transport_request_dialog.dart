@@ -35,23 +35,23 @@ class _TransportRequestDialogState extends State<TransportRequestDialog> {
     final currentUser = Provider.of<UserProvider>(context).currentUser;
 
     return AlertDialog(
-      title: Text("Request ${widget.transporter.fullName}"),
+      title: Text(l10n.requestTransporter(widget.transporter.fullName)),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
               controller: _startController,
-              decoration: const InputDecoration(
-                labelText: 'Start Location',
-                hintText: 'e.g. My Farm, Gondar',
+              decoration: InputDecoration(
+                labelText: l10n.startLocation,
+                hintText: l10n.startLocationHint,
               ),
             ),
             TextField(
               controller: _destController,
-              decoration: const InputDecoration(
-                labelText: 'Destination',
-                hintText: 'e.g. Addis Ababa Market',
+              decoration: InputDecoration(
+                labelText: l10n.destination,
+                hintText: l10n.destinationHint,
               ),
             ),
             Row(
@@ -67,7 +67,7 @@ class _TransportRequestDialogState extends State<TransportRequestDialog> {
                 const SizedBox(width: 12),
                 Expanded(
                   child: DropdownButtonFormField<String>(
-                    value: _selectedUnit,
+                    initialValue: _selectedUnit,
                     items: [
                       DropdownMenuItem(value: 'kg', child: Text(l10n.kg)),
                       DropdownMenuItem(
@@ -96,18 +96,19 @@ class _TransportRequestDialogState extends State<TransportRequestDialog> {
             if (_startController.text.isEmpty ||
                 _destController.text.isEmpty ||
                 _amountController.text.isEmpty) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Please fill all fields')),
-              );
+              ScaffoldMessenger.of(
+                context,
+              ).showSnackBar(SnackBar(content: Text(l10n.pleaseFillAllFields)));
               return;
             }
 
-            final message =
-                "🚛 *TRANSPORT REQUEST*\n"
-                "📍 From: ${_startController.text}\n"
-                "🏁 To: ${_destController.text}\n"
-                "📦 Amount: ${_amountController.text} $_selectedUnit\n\n"
-                "Please reply with your price and agreement.";
+            final localizedUnit = _getLocalizedUnit(l10n, _selectedUnit);
+            final message = l10n.transportRequestMessage(
+              _startController.text,
+              _destController.text,
+              _amountController.text,
+              localizedUnit,
+            );
 
             if (currentUser == null) return;
 
@@ -131,7 +132,9 @@ class _TransportRequestDialogState extends State<TransportRequestDialog> {
               );
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('Failed: ${res['message']}')),
+                SnackBar(
+                  content: Text('${l10n.errorPrefix}: ${res['message']}'),
+                ),
               );
             }
           },
@@ -139,9 +142,24 @@ class _TransportRequestDialogState extends State<TransportRequestDialog> {
             backgroundColor: AppColors.primaryGreen,
             foregroundColor: Colors.white,
           ),
-          child: const Text('Send Request'),
+          child: Text(l10n.sendRequest),
         ),
       ],
     );
+  }
+
+  String _getLocalizedUnit(AppLocalizations l10n, String unit) {
+    switch (unit) {
+      case 'kg':
+        return l10n.kg;
+      case 'quintal':
+        return l10n.quintal;
+      case 'liter':
+        return l10n.liter;
+      case 'piece':
+        return l10n.piece;
+      default:
+        return unit;
+    }
   }
 }
