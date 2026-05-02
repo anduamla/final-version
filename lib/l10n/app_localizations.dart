@@ -404,6 +404,12 @@ abstract class AppLocalizations {
   /// **'Zone'**
   String get zone;
 
+  /// No description provided for @wereda.
+  ///
+  /// In en, this message translates to:
+  /// **'Wereda'**
+  String get wereda;
+
   /// No description provided for @vehicleDetails.
   ///
   /// In en, this message translates to:
@@ -734,11 +740,311 @@ abstract class AppLocalizations {
   /// **'No data posted yet.'**
   String get noDataPosted;
 
-  /// No description provided for @errorPrefix.
+  /// No description provided for @connectionFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection failed. Please check your internet connection.'**
+  String get connectionFailed;
+
+  /// No description provided for @serverError.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error. Please try again later.'**
+  String get serverError;
+
+  /// No description provided for @unexpectedError.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexpected error occurred.'**
+  String get unexpectedError;
+
+  /// No description provided for @invalidCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Login failed. Please check your phone number and password.'**
+  String get invalidCredentials;
+
+  /// No description provided for @userExists.
+  ///
+  /// In en, this message translates to:
+  /// **'User already exists. Please try another phone number.'**
+  String get userExists;
+
+  /// No description provided for @userApprovedSuccessfully.
+  ///
+  /// In en, this message translates to:
+  /// **'User approved successfully'**
+  String get userApprovedSuccessfully;
+
+  /// No description provided for @pleaseEnterReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a reason'**
+  String get pleaseEnterReason;
+
+  /// No description provided for @userRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'User Rejected'**
+  String get userRejected;
+
+  /// No description provided for @pleaseEnterMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a message'**
+  String get pleaseEnterMessage;
+
+  /// No description provided for @announcementSentSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcement sent to all users successfully!'**
+  String get announcementSentSuccess;
+
+  /// No description provided for @failedToSendAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to send announcement'**
+  String get failedToSendAnnouncement;
+
+  /// No description provided for @pleaseContactSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Please contact support for more details.'**
+  String get pleaseContactSupport;
+
+  /// No description provided for @userBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'User Blocked'**
+  String get userBlocked;
+
+  /// No description provided for @userUnblocked.
+  ///
+  /// In en, this message translates to:
+  /// **'User Unblocked'**
+  String get userUnblocked;
+
+  /// No description provided for @profileImageUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile image updated successfully'**
+  String get profileImageUpdated;
+
+  /// No description provided for @failedToUpdateImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to update image'**
+  String get failedToUpdateImage;
+
+  /// No description provided for @updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Updated'**
+  String get updated;
+
+  /// No description provided for @failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get failed;
+
+  /// No description provided for @error.
   ///
   /// In en, this message translates to:
   /// **'Error'**
-  String get errorPrefix;
+  String get error;
+
+  /// No description provided for @deleteFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete failed'**
+  String get deleteFailed;
+
+  /// No description provided for @orderMarkedAsPickedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Order marked as Picked Up'**
+  String get orderMarkedAsPickedUp;
+
+  /// No description provided for @transporterAssigned.
+  ///
+  /// In en, this message translates to:
+  /// **'Transporter assigned: {name}'**
+  String transporterAssigned(String name);
+
+  /// No description provided for @copiedToClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'{label} copied to clipboard'**
+  String copiedToClipboard(String label);
+
+  /// No description provided for @errorPickingImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Error picking image'**
+  String get errorPickingImage;
+
+  /// No description provided for @failedToAssign.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to assign'**
+  String get failedToAssign;
+
+  /// No description provided for @noPendingVerifications.
+  ///
+  /// In en, this message translates to:
+  /// **'No pending verifications.'**
+  String get noPendingVerifications;
+
+  /// No description provided for @licensePermit.
+  ///
+  /// In en, this message translates to:
+  /// **'License / Permit'**
+  String get licensePermit;
+
+  /// No description provided for @rejectUser.
+  ///
+  /// In en, this message translates to:
+  /// **'REJECT USER'**
+  String get rejectUser;
+
+  /// No description provided for @approveUser.
+  ///
+  /// In en, this message translates to:
+  /// **'APPROVE USER'**
+  String get approveUser;
+
+  /// No description provided for @rejectUserRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject User Registration'**
+  String get rejectUserRegistration;
+
+  /// No description provided for @whyRejectUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Why are you rejecting {name}?'**
+  String whyRejectUser(String name);
+
+  /// No description provided for @confirmRejection.
+  ///
+  /// In en, this message translates to:
+  /// **'CONFIRM REJECTION'**
+  String get confirmRejection;
+
+  /// No description provided for @markAllAsRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as Read'**
+  String get markAllAsRead;
+
+  /// No description provided for @noUsersFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No users found.'**
+  String get noUsersFound;
+
+  /// No description provided for @userManagement.
+  ///
+  /// In en, this message translates to:
+  /// **'User Management'**
+  String get userManagement;
+
+  /// No description provided for @sendAnnouncement.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Announcement'**
+  String get sendAnnouncement;
+
+  /// No description provided for @buyerAddressInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer Address Information'**
+  String get buyerAddressInfo;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'CLOSE'**
+  String get close;
+
+  /// No description provided for @assignTransporterQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign {name} to this order?'**
+  String assignTransporterQuestion(String name);
+
+  /// No description provided for @requestTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Request Transport'**
+  String get requestTransport;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get editProfile;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Password'**
+  String get changePassword;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @toggleTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle between dark and light themes'**
+  String get toggleTheme;
+
+  /// No description provided for @paymentVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Verification'**
+  String get paymentVerification;
+
+  /// No description provided for @paymentScreenshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment Screenshot:'**
+  String get paymentScreenshot;
+
+  /// No description provided for @clickToUploadScreenshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Click to upload screenshot'**
+  String get clickToUploadScreenshot;
+
+  /// No description provided for @confirmAndPlaceOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm & Place Order'**
+  String get confirmAndPlaceOrder;
+
+  /// No description provided for @deleteEntry.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Entry'**
+  String get deleteEntry;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
 
   /// No description provided for @pleaseFillFields.
   ///
@@ -914,6 +1220,72 @@ abstract class AppLocalizations {
   /// **'Failed to send: {error}'**
   String failedToSend(String error);
 
+  /// No description provided for @noOrdersFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No orders found.'**
+  String get noOrdersFound;
+
+  /// No description provided for @startLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Location'**
+  String get startLocation;
+
+  /// No description provided for @destination.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination'**
+  String get destination;
+
+  /// No description provided for @unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown'**
+  String get unknown;
+
+  /// No description provided for @transporterAssignedSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Transporter assigned successfully!'**
+  String get transporterAssignedSuccess;
+
+  /// No description provided for @transporter.
+  ///
+  /// In en, this message translates to:
+  /// **'Transporter'**
+  String get transporter;
+
+  /// No description provided for @buyer.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer'**
+  String get buyer;
+
+  /// No description provided for @reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reports;
+
+  /// No description provided for @marketAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Market Analysis'**
+  String get marketAnalysis;
+
+  /// No description provided for @announcements.
+  ///
+  /// In en, this message translates to:
+  /// **'Announcements'**
+  String get announcements;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
+
   /// No description provided for @noDescription.
   ///
   /// In en, this message translates to:
@@ -992,23 +1364,11 @@ abstract class AppLocalizations {
   /// **'Request {name}'**
   String requestTransporter(String name);
 
-  /// No description provided for @startLocation.
-  ///
-  /// In en, this message translates to:
-  /// **'Start Location'**
-  String get startLocation;
-
   /// No description provided for @startLocationHint.
   ///
   /// In en, this message translates to:
   /// **'e.g. My Farm, Gondar'**
   String get startLocationHint;
-
-  /// No description provided for @destination.
-  ///
-  /// In en, this message translates to:
-  /// **'Destination'**
-  String get destination;
 
   /// No description provided for @destinationHint.
   ///
@@ -1031,7 +1391,7 @@ abstract class AppLocalizations {
   /// No description provided for @transportRequestMessage.
   ///
   /// In en, this message translates to:
-  /// **'🚛 *TRANSPORT REQUEST*\n📍 From: {start}\n🏁 To: {dest}\n📦 Amount: {amount} {unit}\n\nPlease reply with your price and agreement.'**
+  /// **'TRANSPORT REQUEST\nFrom: {start}\nTo: {dest}\nAmount: {amount} {unit}\n\nPlease reply with your price and agreement.'**
   String transportRequestMessage(
     String start,
     String dest,
@@ -1062,6 +1422,419 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total Sold'**
   String get totalSold;
+
+  /// No description provided for @ourMission.
+  ///
+  /// In en, this message translates to:
+  /// **'Our Mission'**
+  String get ourMission;
+
+  /// No description provided for @missionStatement.
+  ///
+  /// In en, this message translates to:
+  /// **'To empower Ethiopian farmers and agribusinesses by providing a digital bridge to fair markets.'**
+  String get missionStatement;
+
+  /// No description provided for @selectYourRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Your Role'**
+  String get selectYourRole;
+
+  /// No description provided for @registerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'register'**
+  String get registerAction;
+
+  /// No description provided for @registrationSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill in the necessary information'**
+  String get registrationSubtitle;
+
+  /// No description provided for @alreadyHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account? '**
+  String get alreadyHaveAccount;
+
+  /// No description provided for @uploadAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload'**
+  String get uploadAction;
+
+  /// No description provided for @registrationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{roleTitle} Registration'**
+  String registrationTitle(String roleTitle);
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @deleteHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete History'**
+  String get deleteHistory;
+
+  /// No description provided for @confirmDeleteHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this transaction history for {date}?'**
+  String confirmDeleteHistory(String date);
+
+  /// No description provided for @pickUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick up'**
+  String get pickUp;
+
+  /// No description provided for @transporterDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Transporter Details'**
+  String get transporterDetails;
+
+  /// No description provided for @transporterName.
+  ///
+  /// In en, this message translates to:
+  /// **'Transporter Name'**
+  String get transporterName;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @trackTransporter.
+  ///
+  /// In en, this message translates to:
+  /// **'Track Transporter'**
+  String get trackTransporter;
+
+  /// No description provided for @errorAssigningTransporter.
+  ///
+  /// In en, this message translates to:
+  /// **'Error assigning transporter'**
+  String get errorAssigningTransporter;
+
+  /// No description provided for @transporterAssignedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'I have assigned a transporter for {product}. They picked up your order and are on the way!\n\nTransporter Details:\nName: {name}\nPhone: {phone}\nPlate Number: {plate}'**
+  String transporterAssignedMessage(
+    String product,
+    String name,
+    String phone,
+    String plate,
+  );
+
+  /// No description provided for @forgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password?'**
+  String get forgotPassword;
+
+  /// No description provided for @orderAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get orderAction;
+
+  /// No description provided for @commentsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Comments'**
+  String get commentsTitle;
+
+  /// No description provided for @noCommentsYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No comments yet.'**
+  String get noCommentsYet;
+
+  /// No description provided for @addCommentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a comment...'**
+  String get addCommentHint;
+
+  /// No description provided for @favorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites'**
+  String get favorites;
+
+  /// No description provided for @myFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'My Favorites'**
+  String get myFavorites;
+
+  /// No description provided for @invalidPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid phone number.'**
+  String get invalidPhoneNumber;
+
+  /// No description provided for @invalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid email address.'**
+  String get invalidEmail;
+
+  /// No description provided for @invalidGmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid Gmail address.'**
+  String get invalidGmail;
+
+  /// No description provided for @passwordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 6 characters long.'**
+  String get passwordTooShort;
+
+  /// No description provided for @invalidNameRegion.
+  ///
+  /// In en, this message translates to:
+  /// **'This field should not contain numbers.'**
+  String get invalidNameRegion;
+
+  /// No description provided for @minOrderRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum order is 10 Quintals.'**
+  String get minOrderRequired;
+
+  /// No description provided for @searchTransporters.
+  ///
+  /// In en, this message translates to:
+  /// **'Search transporters by name...'**
+  String get searchTransporters;
+
+  /// No description provided for @confirmAssignTransporter.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Assign Transporter'**
+  String get confirmAssignTransporter;
+
+  /// No description provided for @assignOtherTransporter.
+  ///
+  /// In en, this message translates to:
+  /// **'Assign Other Transporter'**
+  String get assignOtherTransporter;
+
+  /// No description provided for @confirmPickedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Picked Up'**
+  String get confirmPickedUp;
+
+  /// No description provided for @nameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get nameLabel;
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get phoneLabel;
+
+  /// No description provided for @plateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Plate'**
+  String get plateLabel;
+
+  /// No description provided for @confirmPickedUpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Picked Up'**
+  String get confirmPickedUpTitle;
+
+  /// No description provided for @confirmPickedUpMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure the transporter has picked up the order?'**
+  String get confirmPickedUpMessage;
+
+  /// No description provided for @pendingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get pendingStatus;
+
+  /// No description provided for @pickedUpStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Picked Up'**
+  String get pickedUpStatus;
+
+  /// No description provided for @unassignedOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'Unassigned Orders'**
+  String get unassignedOrders;
+
+  /// No description provided for @requestToPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Request to Pick'**
+  String get requestToPick;
+
+  /// No description provided for @requestToPickSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent successfully to the seller.'**
+  String get requestToPickSuccess;
+
+  /// No description provided for @poweredBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Powered by Ethio Trader Linkage System.'**
+  String get poweredBy;
+
+  /// No description provided for @copyrightText.
+  ///
+  /// In en, this message translates to:
+  /// **'© 2025 Ethio Trader Linkage System. All Rights Reserved.'**
+  String get copyrightText;
+
+  /// No description provided for @confirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get confirmPassword;
+
+  /// No description provided for @passwordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get passwordsDoNotMatch;
+
+  /// No description provided for @blockUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Block User'**
+  String get blockUser;
+
+  /// No description provided for @blockReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Block Reason'**
+  String get blockReason;
+
+  /// No description provided for @searchUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search users by name...'**
+  String get searchUsers;
+
+  /// No description provided for @sendReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Send Report'**
+  String get sendReport;
+
+  /// No description provided for @reportMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Report Message'**
+  String get reportMessage;
+
+  /// No description provided for @typeYourMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your message here...'**
+  String get typeYourMessage;
+
+  /// No description provided for @reportSentSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent successfully. Thank you for your feedback!'**
+  String get reportSentSuccess;
+
+  /// No description provided for @allUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'All Users'**
+  String get allUsers;
+
+  /// No description provided for @blockedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked'**
+  String get blockedStatus;
+
+  /// No description provided for @reasonForBlocking.
+  ///
+  /// In en, this message translates to:
+  /// **'Please specify the reason for blocking this user.'**
+  String get reasonForBlocking;
+
+  /// No description provided for @enterReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter reason...'**
+  String get enterReason;
+
+  /// No description provided for @userReports.
+  ///
+  /// In en, this message translates to:
+  /// **'User Reports'**
+  String get userReports;
+
+  /// No description provided for @priceTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'Price Trend'**
+  String get priceTrend;
+
+  /// No description provided for @adminPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Official Price'**
+  String get adminPrice;
+
+  /// No description provided for @userPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Market Price'**
+  String get userPrice;
+
+  /// No description provided for @minPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Min'**
+  String get minPrice;
+
+  /// No description provided for @maxPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Max'**
+  String get maxPrice;
+
+  /// No description provided for @backToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get backToHome;
+
+  /// No description provided for @searchByRegionZone.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by region or zone...'**
+  String get searchByRegionZone;
 }
 
 class _AppLocalizationsDelegate

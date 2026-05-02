@@ -1,26 +1,75 @@
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
-import '../models/message.dart';
-import '../services/api_service.dart';
+import 'package:mobile_app/models/message_model.dart';
+import 'package:mobile_app/network/api_service.dart';
+import 'dart:async';
 
 class ChatProvider with ChangeNotifier {
-  List<Message> _messages = [];
+  Map<int, List<Message>> _messagesByChat = {};
   List<Map<String, dynamic>> _conversations = [];
-  bool _hasNewMessages = false;
   bool _isLoading = false;
+  Timer? _refreshTimer;
 
-  List<Message> get messages => _messages;
+  void startAutoRefresh(int userId) {
+    _refreshTimer?.cancel();
+    _refreshTimer = Timer.periodic(const Duration(seconds: 30), (timer) {
+      fetchConversations(userId, silent: true);
+    });
+  }
+
+  void stopAutoRefresh() {
+    _refreshTimer?.cancel();
+  }
+
+  @override
+  void dispose() {
+    _refreshTimer?.cancel();
+    super.dispose();
+  }
+
+  List<Message> getMessages(int otherUserId) => _messagesByChat[otherUserId] ?? [];
   List<Map<String, dynamic>> get conversations => _conversations;
-  bool get hasNewMessages => _hasNewMessages;
+  bool get hasNewMessages => unreadCount > 0;
+  int get unreadCount {
+    int count = 0;
+    for (var conv in _conversations) {
+      count += int.tryParse(conv['unread_count']?.toString() ?? '0') ?? 0;
+    }
+    return count;
+  }
+
   bool get isLoading => _isLoading;
 
   void markMessagesAsRead() {
-    _hasNewMessages = false;
+    // Local clear for immediate UI feedback
+    for (var i = 0; i < _conversations.length; i++) {
+      _conversations[i]['unread_count'] = 0;
+    }
     notifyListeners();
   }
 
-  Future<void> fetchMessages(int userId, int otherUserId) async {
-    _isLoading = true;
-    notifyListeners();
+  Future<void> markAsRead(int userId, int otherUserId) async {
+    try {
+      final response = await ApiService.markMessagesAsRead(userId, otherUserId);
+      if (response['success'] == true) {
+        for (var i = 0; i < _conversations.length; i++) {
+          if (int.tryParse(_conversations[i]['id'].toString()) == otherUserId) {
+            _conversations[i]['unread_count'] = 0;
+            break;
+          }
+        }
+        notifyListeners();
+      }
+    } catch (e) {
+      debugPrint("Error marking messages as read: $e");
+    }
+  }
+
+  Future<void> fetchMessages(int userId, int otherUserId, {bool silent = false}) async {
+    if (!silent) {
+      _isLoading = true;
+      notifyListeners();
+    }
 
     try {
       final response = await ApiService.getMessages(
@@ -31,15 +80,14 @@ class ChatProvider with ChangeNotifier {
         final List<dynamic> data = response['data'];
         final newMessages = data.map((json) => Message.fromJson(json)).toList();
 
-        if (newMessages.length > _messages.length && _messages.isNotEmpty) {
-          _hasNewMessages = true;
-        }
-        _messages = newMessages;
+        _messagesByChat[otherUserId] = newMessages;
       }
     } catch (e) {
       debugPrint("Error fetching messages: $e");
     } finally {
-      _isLoading = false;
+      if (!silent) {
+        _isLoading = false;
+      }
       notifyListeners();
     }
   }
@@ -48,12 +96,14 @@ class ChatProvider with ChangeNotifier {
     required int senderId,
     required int receiverId,
     required String text,
+    Uint8List? imageBytes,
   }) async {
     try {
       final response = await ApiService.sendMessage(
         senderId: senderId,
         receiverId: receiverId,
         message: text,
+        imageBytes: imageBytes,
       );
       if (response['success'] == true) {
         await fetchMessages(senderId, receiverId);
@@ -104,9 +154,11 @@ class ChatProvider with ChangeNotifier {
     }
   }
 
-  Future<void> fetchConversations(int userId) async {
-    _isLoading = true;
-    notifyListeners();
+  Future<void> fetchConversations(int userId, {bool silent = false}) async {
+    if (!silent) {
+      _isLoading = true;
+      notifyListeners();
+    }
 
     try {
       final response = await ApiService.getConversations(userId);
@@ -116,14 +168,13 @@ class ChatProvider with ChangeNotifier {
 
         // If we have more conversations than before, or if the latest message in any has changed
         if (newConversations.length > _conversations.length) {
-          _hasNewMessages = true;
+          // New conversation
         } else {
           // Check if the last message content in any conversation has changed
           for (int i = 0; i < newConversations.length; i++) {
             if (i < _conversations.length) {
               if (newConversations[i]['last_message'] !=
                   _conversations[i]['last_message']) {
-                _hasNewMessages = true;
                 break;
               }
             }
@@ -135,8 +186,11 @@ class ChatProvider with ChangeNotifier {
     } catch (e) {
       debugPrint("Error fetching conversations: $e");
     } finally {
-      _isLoading = false;
+      if (!silent) {
+        _isLoading = false;
+      }
       notifyListeners();
     }
   }
 }
+

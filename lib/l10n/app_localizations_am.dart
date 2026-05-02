@@ -179,6 +179,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get zone => 'ዞን';
 
   @override
+  String get wereda => 'ወረዳ';
+
+  @override
   String get vehicleDetails => 'የተሽከርካሪ ዝርዝሮች';
 
   @override
@@ -349,7 +352,166 @@ class AppLocalizationsAm extends AppLocalizations {
   String get noDataPosted => 'እስካሁን የተለጠፈ መረጃ የለም።';
 
   @override
-  String get errorPrefix => 'ስህተት';
+  String get connectionFailed => 'ግንኙነት አልተሳካም። እባክዎ ኢንተርኔትዎን ያረጋግጡ።';
+
+  @override
+  String get serverError => 'የሰርቨር ስህተት። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።';
+
+  @override
+  String get unexpectedError => 'ያልታወቀ ስህተት ተከስቷል።';
+
+  @override
+  String get invalidCredentials =>
+      'መግባት አልተሳካም። እባክዎ የስልክ ቁጥርዎን እና የይለፍ ቃልዎን ያረጋግጡ።';
+
+  @override
+  String get userExists => 'ተጠቃሚው አስቀድሞ አለ። እባክዎ ሌላ የስልክ ቁጥር ይሞክሩ።';
+
+  @override
+  String get userApprovedSuccessfully => 'ተጠቃሚው በተሳካ ሁኔታ ጸድቋል';
+
+  @override
+  String get pleaseEnterReason => 'እባክዎ ምክንያት ያስገቡ';
+
+  @override
+  String get userRejected => 'ተጠቃሚው ውድቅ ተደርጓል';
+
+  @override
+  String get pleaseEnterMessage => 'እባክዎ መልዕክት ያስገቡ';
+
+  @override
+  String get announcementSentSuccess => 'ማስታወቂያው ለሁሉም ተጠቃሚዎች በተሳካ ሁኔታ ተልኳል!';
+
+  @override
+  String get failedToSendAnnouncement => 'ማስታወቂያ መላክ አልተሳካም';
+
+  @override
+  String get pleaseContactSupport => 'እባክዎ ለበለጠ መረጃ ድጋፍ ሰጪን ያግኙ።';
+
+  @override
+  String get userBlocked => 'ተጠቃሚው ታግዷል';
+
+  @override
+  String get userUnblocked => 'ተጠቃሚው ታግዶ ተነስቷል';
+
+  @override
+  String get profileImageUpdated => 'የመገለጫ ምስል በተሳካ ሁኔታ ዘምኗል';
+
+  @override
+  String get failedToUpdateImage => 'ምስል ማዘመን አልተሳካም';
+
+  @override
+  String get updated => 'ተዘምኗል';
+
+  @override
+  String get failed => 'አልተሳካም';
+
+  @override
+  String get error => 'ስህተት';
+
+  @override
+  String get deleteFailed => 'ማጥፋት አልተሳካም';
+
+  @override
+  String get orderMarkedAsPickedUp => 'ትዕዛዙ እንደተወሰደ ምልክት ተደርጎበታል';
+
+  @override
+  String transporterAssigned(String name) {
+    return 'አጓጓዥ ተመድቧል: $name';
+  }
+
+  @override
+  String copiedToClipboard(String label) {
+    return '$label ወደ ቅንጥብ ሰሌዳ ተቀድቷል';
+  }
+
+  @override
+  String get errorPickingImage => 'ምስል በመምረጥ ላይ ስህተት';
+
+  @override
+  String get failedToAssign => 'መመደብ አልተሳካም';
+
+  @override
+  String get noPendingVerifications => 'ምንም በመጠባበቅ ላይ ያለ ማረጋገጫ የለም።';
+
+  @override
+  String get licensePermit => 'ፈቃድ / ማረጋገጫ';
+
+  @override
+  String get rejectUser => 'ተጠቃሚን ውድቅ አድርግ';
+
+  @override
+  String get approveUser => 'ተጠቃሚን አጽድቅ';
+
+  @override
+  String get rejectUserRegistration => 'የተጠቃሚ ምዝገባን ውድቅ አድርግ';
+
+  @override
+  String whyRejectUser(String name) {
+    return '$nameን ለምን ውድቅ ያደርጋሉ?';
+  }
+
+  @override
+  String get confirmRejection => 'ውድቅ ማድረጉን አረጋግጥ';
+
+  @override
+  String get markAllAsRead => 'ሁሉንም እንደተነበበ ምልክት አድርግ';
+
+  @override
+  String get noUsersFound => 'ምንም ተጠቃሚዎች አልተገኙም።';
+
+  @override
+  String get userManagement => 'የተጠቃሚ አስተዳደር';
+
+  @override
+  String get sendAnnouncement => 'ማስታወቂያ ላክ';
+
+  @override
+  String get buyerAddressInfo => 'የገዢ አድራሻ መረጃ';
+
+  @override
+  String get close => 'ዝጋ';
+
+  @override
+  String assignTransporterQuestion(String name) {
+    return '$nameን ለዚህ ትዕዛዝ ይመድቡ?';
+  }
+
+  @override
+  String get requestTransport => 'ትራንስፖርት ይጠይቁ';
+
+  @override
+  String get editProfile => 'መገለጫን ያርትዑ';
+
+  @override
+  String get save => 'አስቀምጥ';
+
+  @override
+  String get changePassword => 'የይለፍ ቃል ቀይር';
+
+  @override
+  String get change => 'ቀይር';
+
+  @override
+  String get toggleTheme => 'በጨለማ እና በብርሃን ገጽታዎች መካከል ይቀያይሩ';
+
+  @override
+  String get paymentVerification => 'የክፍያ ማረጋገጫ';
+
+  @override
+  String get paymentScreenshot => 'የክፍያ ቅጽበታዊ ገጽ እይታ:';
+
+  @override
+  String get clickToUploadScreenshot => 'ቅጽበታዊ ገጽ እይታን ለመጫን ጠቅ ያድርጉ';
+
+  @override
+  String get confirmAndPlaceOrder => 'ያረጋግጡ እና ትዕዛዝ ያስገቡ';
+
+  @override
+  String get deleteEntry => 'ግቤትን አጥፋ';
+
+  @override
+  String get delete => 'አጥፋ';
 
   @override
   String get pleaseFillFields => 'እባክዎን ሁሉንም አስፈላጊ ቦታዎችን ይሙሉ';
@@ -443,6 +605,39 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
+  String get noOrdersFound => 'ምንም ትዕዛዞች አልተገኙም።';
+
+  @override
+  String get startLocation => 'መነሻ ቦታ';
+
+  @override
+  String get destination => 'መድረሻ ቦታ';
+
+  @override
+  String get unknown => 'ያልታወቀ';
+
+  @override
+  String get transporterAssignedSuccess => 'ትራንስፖርተር በተሳካ ሁኔታ ተመድቧል!';
+
+  @override
+  String get transporter => 'አጓጓዥ';
+
+  @override
+  String get buyer => 'ገዢ';
+
+  @override
+  String get reports => 'ሪፖርቶች';
+
+  @override
+  String get marketAnalysis => 'የገበያ ትንተና';
+
+  @override
+  String get announcements => 'ማስታወቂያዎች';
+
+  @override
+  String get search => 'ፈልግ';
+
+  @override
   String get noDescription => 'ምንም መግለጫ አልተሰጠም።';
 
   @override
@@ -484,13 +679,7 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String get startLocation => 'መነሻ ቦታ';
-
-  @override
   String get startLocationHint => 'ለምሳሌ፦ እኔ እርሻ፣ ጎንደር';
-
-  @override
-  String get destination => 'መድረሻ ቦታ';
 
   @override
   String get destinationHint => 'ለምሳሌ፦ አዲስ አበባ ገበያ';
@@ -508,7 +697,7 @@ class AppLocalizationsAm extends AppLocalizations {
     String amount,
     String unit,
   ) {
-    return '🚛 *የመጓጓዣ ጥያቄ*\n📍 ከመነሻ: $start\n🏁 ወደ መድረሻ: $dest\n📦 መጠን: $amount $unit\n\nእባክዎ ዋጋዎን እና ስምምነትዎን ይመልሱ።';
+    return 'የመጓጓዣ ጥያቄ\nከመነሻ: $start\nወደ መድረሻ: $dest\nመጠን: $amount $unit\n\nእባክዎ ዋጋዎን እና ስምምነትዎን ይመልሱ።';
   }
 
   @override
@@ -522,4 +711,222 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get totalSold => 'የተሸጠበት ጠቅላላ';
+
+  @override
+  String get ourMission => 'ተልእኳችን';
+
+  @override
+  String get missionStatement =>
+      'የኢትዮጵያን አርሶ አደሮች እና የግብርና ንግዶችን ፍትሃዊ ገበያ ጋር በማገናኘት ማብቃት።';
+
+  @override
+  String get selectYourRole => 'የእርስዎን ሚና ይምረጡ';
+
+  @override
+  String get registerAction => 'ይመዝገቡ';
+
+  @override
+  String get registrationSubtitle => 'አስፈላጊ መረጃዎችን እባክዎ ይሙሉ';
+
+  @override
+  String get alreadyHaveAccount => 'አስቀድሞ መለያ ካሎት ';
+
+  @override
+  String get uploadAction => 'ጫን';
+
+  @override
+  String registrationTitle(String roleTitle) {
+    return 'የ$roleTitle መመዝገቢያ';
+  }
+
+  @override
+  String get back => 'ተመለስ';
+
+  @override
+  String get deleteHistory => 'የግብይት ታሪክ አጥፋ';
+
+  @override
+  String confirmDeleteHistory(String date) {
+    return 'ይህንን የ$date የግብይት ታሪክ ለማጥፋት እርግጠኛ ነዎት?';
+  }
+
+  @override
+  String get pickUp => 'አንሳ';
+
+  @override
+  String get transporterDetails => 'የአጓጓዥ መረጃ';
+
+  @override
+  String get transporterName => 'የአጓጓዥ ስም';
+
+  @override
+  String get send => 'ላክ';
+
+  @override
+  String get trackTransporter => 'መጓጓዣን ተከታተል';
+
+  @override
+  String get errorAssigningTransporter => 'መጓጓዣን በመመደብ ላይ ስህተት ተከስቷል';
+
+  @override
+  String transporterAssignedMessage(
+    String product,
+    String name,
+    String phone,
+    String plate,
+  ) {
+    return 'ለ$product መጓጓዣ መድቤያለሁ። እቃውን ተቀብለው በመንገድ ላይ ናቸው!\n\nየአጓጓዥ መረጃ:\nስም: $name\nስልክ: $phone\nየሰሌዳ ቁጥር: $plate';
+  }
+
+  @override
+  String get forgotPassword => 'የይለፍ ቃል ረስተዋል?';
+
+  @override
+  String get orderAction => 'ትዕዛዝ';
+
+  @override
+  String get commentsTitle => 'አስተያየቶች';
+
+  @override
+  String get noCommentsYet => 'እስካሁን ምንም አስተያየት የለም።';
+
+  @override
+  String get addCommentHint => 'አስተያየት ይጨምሩ...';
+
+  @override
+  String get favorites => 'ተወዳጆች';
+
+  @override
+  String get myFavorites => 'የእኔ ተወዳጆች';
+
+  @override
+  String get invalidPhoneNumber => 'እባክዎን ትክክለኛ የስልክ ቁጥር ያስገቡ።';
+
+  @override
+  String get invalidEmail => 'እባክዎን ትክክለኛ የኢሜይል አድራሻ ያስገቡ።';
+
+  @override
+  String get invalidGmail =>
+      'እባክዎን ትክክለኛ የጂሜይል አድራሻ ያስገቡ (ለምሳሌ user@gmail.com)።';
+
+  @override
+  String get passwordTooShort => 'የይለፍ ቃል ቢያንስ 6 ቁምፊዎች መሆን አለበት።';
+
+  @override
+  String get invalidNameRegion => 'ይህ መስክ ቁጥሮችን መያዝ የለበትም።';
+
+  @override
+  String get minOrderRequired => 'ቢያንስ 10 ኩንታል ማዘዝ አለብዎት።';
+
+  @override
+  String get searchTransporters => 'አጓጓዦችን በስም ይፈልጉ...';
+
+  @override
+  String get confirmAssignTransporter => 'አጓጓዥ መድብ';
+
+  @override
+  String get assignOtherTransporter => 'ሌላ አጓጓዥ መድብ';
+
+  @override
+  String get confirmPickedUp => 'ተረክቧል አረጋግጥ';
+
+  @override
+  String get nameLabel => 'ስም';
+
+  @override
+  String get phoneLabel => 'ስልክ';
+
+  @override
+  String get plateLabel => 'ሰሌዳ';
+
+  @override
+  String get confirmPickedUpTitle => 'ተረክቧል አረጋግጥ';
+
+  @override
+  String get confirmPickedUpMessage => 'አጓጓዡ እቃውን መረከቡን እርግጠኛ ነዎት?';
+
+  @override
+  String get pendingStatus => 'በመጠባበቅ ላይ';
+
+  @override
+  String get pickedUpStatus => 'ተወስዷል';
+
+  @override
+  String get unassignedOrders => 'ያልተመደቡ ትዕዛዞች';
+
+  @override
+  String get requestToPick => 'መልበሻ ጠይቅ';
+
+  @override
+  String get requestToPickSuccess => 'ጥያቄው በተሳካ ሁኔታ ለሻጩ ተልኳል።';
+
+  @override
+  String get poweredBy => 'በኢትዮጵያ ነጋዴዎች ትስስር ሲስተም የተዘጋጀ።';
+
+  @override
+  String get copyrightText =>
+      '© 2025 የኢትዮጵያ ነጋዴዎች ትስስር ሲስተም። መብቱ በህግ የተጠበቀ ነው።';
+
+  @override
+  String get confirmPassword => 'የይለፍ ቃል አረጋግጥ';
+
+  @override
+  String get passwordsDoNotMatch => 'የይለፍ ቃሎች አይዛመዱም';
+
+  @override
+  String get blockUser => 'ተጠቃሚን አግድ';
+
+  @override
+  String get blockReason => 'የእገዳ ምክንያት';
+
+  @override
+  String get searchUsers => 'ተጠቃሚዎችን በስም ፈልግ...';
+
+  @override
+  String get sendReport => 'ሪፖርት ላክ';
+
+  @override
+  String get reportMessage => 'የሪፖርት መልዕክት';
+
+  @override
+  String get typeYourMessage => 'መልዕክትዎን እዚህ ይጻፉ...';
+
+  @override
+  String get reportSentSuccess => 'ሪፖርት ተልኳል። ለአስተያየትዎ እናመሰግናለን!';
+
+  @override
+  String get allUsers => 'ሁሉም ተጠቃሚዎች';
+
+  @override
+  String get blockedStatus => 'የታገደ';
+
+  @override
+  String get reasonForBlocking => 'እባክዎ የዚህን ተጠቃሚ የመታገጃ ምክንያት ይጥቀሱ።';
+
+  @override
+  String get enterReason => 'ምክንያቱን ያስገቡ...';
+
+  @override
+  String get userReports => 'የተጠቃሚዎች ሪፖርት';
+
+  @override
+  String get priceTrend => 'የዋጋ አዝማሚያ';
+
+  @override
+  String get adminPrice => 'ኦፊሴላዊ ዋጋ';
+
+  @override
+  String get userPrice => 'የገበያ ዋጋ';
+
+  @override
+  String get minPrice => 'ዝቅተኛ';
+
+  @override
+  String get maxPrice => 'ከፍተኛ';
+
+  @override
+  String get backToHome => 'ወደ ዋናው ተመለስ';
+
+  @override
+  String get searchByRegionZone => 'በክልል ወይም በዞን ይፈልጉ...';
 }

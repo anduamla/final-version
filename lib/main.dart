@@ -1,18 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'package:mobile_app/l10n/app_localizations.dart';
 
-import 'providers/language_provider.dart';
-import 'providers/user_provider.dart';
-import 'providers/market_price_provider.dart';
-import 'providers/product_provider.dart';
-import 'providers/chat_provider.dart';
-import 'providers/transaction_provider.dart';
-import 'providers/transporter_provider.dart';
-import 'screens/landing_page.dart';
-import 'utils/app_colors.dart';
+import 'package:mobile_app/providers/language_provider.dart';
+import 'package:mobile_app/providers/user_provider.dart';
+import 'package:mobile_app/providers/market_price_provider.dart';
+import 'package:mobile_app/providers/product_provider.dart';
+import 'package:mobile_app/providers/chat_provider.dart';
+import 'package:mobile_app/providers/transaction_provider.dart';
+import 'package:mobile_app/providers/transporter_provider.dart';
+import 'package:mobile_app/providers/theme_provider.dart';
+import 'package:mobile_app/providers/announcement_provider.dart';
+import 'package:mobile_app/screens/auth/landing_page.dart';
+import 'package:mobile_app/screens/dashboard/dashboard_page.dart';
+import 'package:mobile_app/screens/users/admin_dashboard_page.dart';
+import 'package:mobile_app/models/user_model.dart';
+import 'package:mobile_app/theme/app_theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -58,6 +62,8 @@ void main() {
         ChangeNotifierProvider(create: (_) => ChatProvider()),
         ChangeNotifierProvider(create: (_) => TransactionProvider()),
         ChangeNotifierProvider(create: (_) => TransporterProvider()),
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ChangeNotifierProvider(create: (_) => AnnouncementProvider()),
       ],
       child: const AgriMarketApp(),
     ),
@@ -69,19 +75,14 @@ class AgriMarketApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<LanguageProvider>(
-      builder: (context, languageProvider, child) {
+    return Consumer3<LanguageProvider, ThemeProvider, UserProvider>(
+      builder: (context, languageProvider, themeProvider, userProvider, child) {
         return MaterialApp(
           title: 'AgriMarket',
           debugShowCheckedModeBanner: false,
-          theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(
-              seedColor: AppColors.primaryGreen,
-            ),
-            useMaterial3: true,
-            textTheme: GoogleFonts.interTextTheme(Theme.of(context).textTheme),
-            scaffoldBackgroundColor: AppColors.surfaceColor,
-          ),
+          themeMode: themeProvider.themeMode,
+          theme: AppTheme.lightTheme,
+          darkTheme: AppTheme.darkTheme,
           locale: languageProvider.currentLocale,
           localizationsDelegates: [
             AppLocalizations.delegate,
@@ -90,9 +91,18 @@ class AgriMarketApp extends StatelessWidget {
             GlobalCupertinoLocalizations.delegate,
           ],
           supportedLocales: const [Locale('en'), Locale('am')],
-          home: const LandingPage(),
+          home: userProvider.currentUser != null
+              ? (userProvider.currentUser!.role == UserRole.admin
+                  ? const AdminDashboardPage()
+                  : const DashboardPage())
+              : const LandingPage(),
         );
       },
     );
   }
 }
+
+
+
+
+

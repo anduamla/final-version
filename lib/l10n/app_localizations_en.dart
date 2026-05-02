@@ -184,6 +184,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get zone => 'Zone';
 
   @override
+  String get wereda => 'Wereda';
+
+  @override
   String get vehicleDetails => 'Vehicle Details';
 
   @override
@@ -355,7 +358,169 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noDataPosted => 'No data posted yet.';
 
   @override
-  String get errorPrefix => 'Error';
+  String get connectionFailed =>
+      'Connection failed. Please check your internet connection.';
+
+  @override
+  String get serverError => 'Server error. Please try again later.';
+
+  @override
+  String get unexpectedError => 'Unexpected error occurred.';
+
+  @override
+  String get invalidCredentials =>
+      'Login failed. Please check your phone number and password.';
+
+  @override
+  String get userExists =>
+      'User already exists. Please try another phone number.';
+
+  @override
+  String get userApprovedSuccessfully => 'User approved successfully';
+
+  @override
+  String get pleaseEnterReason => 'Please enter a reason';
+
+  @override
+  String get userRejected => 'User Rejected';
+
+  @override
+  String get pleaseEnterMessage => 'Please enter a message';
+
+  @override
+  String get announcementSentSuccess =>
+      'Announcement sent to all users successfully!';
+
+  @override
+  String get failedToSendAnnouncement => 'Failed to send announcement';
+
+  @override
+  String get pleaseContactSupport => 'Please contact support for more details.';
+
+  @override
+  String get userBlocked => 'User Blocked';
+
+  @override
+  String get userUnblocked => 'User Unblocked';
+
+  @override
+  String get profileImageUpdated => 'Profile image updated successfully';
+
+  @override
+  String get failedToUpdateImage => 'Failed to update image';
+
+  @override
+  String get updated => 'Updated';
+
+  @override
+  String get failed => 'Failed';
+
+  @override
+  String get error => 'Error';
+
+  @override
+  String get deleteFailed => 'Delete failed';
+
+  @override
+  String get orderMarkedAsPickedUp => 'Order marked as Picked Up';
+
+  @override
+  String transporterAssigned(String name) {
+    return 'Transporter assigned: $name';
+  }
+
+  @override
+  String copiedToClipboard(String label) {
+    return '$label copied to clipboard';
+  }
+
+  @override
+  String get errorPickingImage => 'Error picking image';
+
+  @override
+  String get failedToAssign => 'Failed to assign';
+
+  @override
+  String get noPendingVerifications => 'No pending verifications.';
+
+  @override
+  String get licensePermit => 'License / Permit';
+
+  @override
+  String get rejectUser => 'REJECT USER';
+
+  @override
+  String get approveUser => 'APPROVE USER';
+
+  @override
+  String get rejectUserRegistration => 'Reject User Registration';
+
+  @override
+  String whyRejectUser(String name) {
+    return 'Why are you rejecting $name?';
+  }
+
+  @override
+  String get confirmRejection => 'CONFIRM REJECTION';
+
+  @override
+  String get markAllAsRead => 'Mark all as Read';
+
+  @override
+  String get noUsersFound => 'No users found.';
+
+  @override
+  String get userManagement => 'User Management';
+
+  @override
+  String get sendAnnouncement => 'Send Announcement';
+
+  @override
+  String get buyerAddressInfo => 'Buyer Address Information';
+
+  @override
+  String get close => 'CLOSE';
+
+  @override
+  String assignTransporterQuestion(String name) {
+    return 'Assign $name to this order?';
+  }
+
+  @override
+  String get requestTransport => 'Request Transport';
+
+  @override
+  String get editProfile => 'Edit Profile';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get changePassword => 'Change Password';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get toggleTheme => 'Toggle between dark and light themes';
+
+  @override
+  String get paymentVerification => 'Payment Verification';
+
+  @override
+  String get paymentScreenshot => 'Payment Screenshot:';
+
+  @override
+  String get clickToUploadScreenshot => 'Click to upload screenshot';
+
+  @override
+  String get confirmAndPlaceOrder => 'Confirm & Place Order';
+
+  @override
+  String get deleteEntry => 'Delete Entry';
+
+  @override
+  String get delete => 'Delete';
 
   @override
   String get pleaseFillFields => 'Please fill in all required fields';
@@ -449,6 +614,39 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get noOrdersFound => 'No orders found.';
+
+  @override
+  String get startLocation => 'Start Location';
+
+  @override
+  String get destination => 'Destination';
+
+  @override
+  String get unknown => 'Unknown';
+
+  @override
+  String get transporterAssignedSuccess => 'Transporter assigned successfully!';
+
+  @override
+  String get transporter => 'Transporter';
+
+  @override
+  String get buyer => 'Buyer';
+
+  @override
+  String get reports => 'Reports';
+
+  @override
+  String get marketAnalysis => 'Market Analysis';
+
+  @override
+  String get announcements => 'Announcements';
+
+  @override
+  String get search => 'Search';
+
+  @override
   String get noDescription => 'No description provided.';
 
   @override
@@ -490,13 +688,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get startLocation => 'Start Location';
-
-  @override
   String get startLocationHint => 'e.g. My Farm, Gondar';
-
-  @override
-  String get destination => 'Destination';
 
   @override
   String get destinationHint => 'e.g. Addis Ababa Market';
@@ -514,7 +706,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String amount,
     String unit,
   ) {
-    return '🚛 *TRANSPORT REQUEST*\n📍 From: $start\n🏁 To: $dest\n📦 Amount: $amount $unit\n\nPlease reply with your price and agreement.';
+    return 'TRANSPORT REQUEST\nFrom: $start\nTo: $dest\nAmount: $amount $unit\n\nPlease reply with your price and agreement.';
   }
 
   @override
@@ -528,4 +720,224 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get totalSold => 'Total Sold';
+
+  @override
+  String get ourMission => 'Our Mission';
+
+  @override
+  String get missionStatement =>
+      'To empower Ethiopian farmers and agribusinesses by providing a digital bridge to fair markets.';
+
+  @override
+  String get selectYourRole => 'Select Your Role';
+
+  @override
+  String get registerAction => 'register';
+
+  @override
+  String get registrationSubtitle => 'Please fill in the necessary information';
+
+  @override
+  String get alreadyHaveAccount => 'Already have an account? ';
+
+  @override
+  String get uploadAction => 'Upload';
+
+  @override
+  String registrationTitle(String roleTitle) {
+    return '$roleTitle Registration';
+  }
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get deleteHistory => 'Delete History';
+
+  @override
+  String confirmDeleteHistory(String date) {
+    return 'Are you sure you want to delete this transaction history for $date?';
+  }
+
+  @override
+  String get pickUp => 'Pick up';
+
+  @override
+  String get transporterDetails => 'Transporter Details';
+
+  @override
+  String get transporterName => 'Transporter Name';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get trackTransporter => 'Track Transporter';
+
+  @override
+  String get errorAssigningTransporter => 'Error assigning transporter';
+
+  @override
+  String transporterAssignedMessage(
+    String product,
+    String name,
+    String phone,
+    String plate,
+  ) {
+    return 'I have assigned a transporter for $product. They picked up your order and are on the way!\n\nTransporter Details:\nName: $name\nPhone: $phone\nPlate Number: $plate';
+  }
+
+  @override
+  String get forgotPassword => 'Forgot Password?';
+
+  @override
+  String get orderAction => 'Order';
+
+  @override
+  String get commentsTitle => 'Comments';
+
+  @override
+  String get noCommentsYet => 'No comments yet.';
+
+  @override
+  String get addCommentHint => 'Add a comment...';
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String get myFavorites => 'My Favorites';
+
+  @override
+  String get invalidPhoneNumber => 'Please enter a valid phone number.';
+
+  @override
+  String get invalidEmail => 'Please enter a valid email address.';
+
+  @override
+  String get invalidGmail => 'Please enter a valid Gmail address.';
+
+  @override
+  String get passwordTooShort => 'Password must be at least 6 characters long.';
+
+  @override
+  String get invalidNameRegion => 'This field should not contain numbers.';
+
+  @override
+  String get minOrderRequired => 'Minimum order is 10 Quintals.';
+
+  @override
+  String get searchTransporters => 'Search transporters by name...';
+
+  @override
+  String get confirmAssignTransporter => 'Confirm Assign Transporter';
+
+  @override
+  String get assignOtherTransporter => 'Assign Other Transporter';
+
+  @override
+  String get confirmPickedUp => 'Confirm Picked Up';
+
+  @override
+  String get nameLabel => 'Name';
+
+  @override
+  String get phoneLabel => 'Phone';
+
+  @override
+  String get plateLabel => 'Plate';
+
+  @override
+  String get confirmPickedUpTitle => 'Confirm Picked Up';
+
+  @override
+  String get confirmPickedUpMessage =>
+      'Are you sure the transporter has picked up the order?';
+
+  @override
+  String get pendingStatus => 'Pending';
+
+  @override
+  String get pickedUpStatus => 'Picked Up';
+
+  @override
+  String get unassignedOrders => 'Unassigned Orders';
+
+  @override
+  String get requestToPick => 'Request to Pick';
+
+  @override
+  String get requestToPickSuccess => 'Request sent successfully to the seller.';
+
+  @override
+  String get poweredBy => 'Powered by Ethio Trader Linkage System.';
+
+  @override
+  String get copyrightText =>
+      '© 2025 Ethio Trader Linkage System. All Rights Reserved.';
+
+  @override
+  String get confirmPassword => 'Confirm Password';
+
+  @override
+  String get passwordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get blockUser => 'Block User';
+
+  @override
+  String get blockReason => 'Block Reason';
+
+  @override
+  String get searchUsers => 'Search users by name...';
+
+  @override
+  String get sendReport => 'Send Report';
+
+  @override
+  String get reportMessage => 'Report Message';
+
+  @override
+  String get typeYourMessage => 'Type your message here...';
+
+  @override
+  String get reportSentSuccess =>
+      'Report sent successfully. Thank you for your feedback!';
+
+  @override
+  String get allUsers => 'All Users';
+
+  @override
+  String get blockedStatus => 'Blocked';
+
+  @override
+  String get reasonForBlocking =>
+      'Please specify the reason for blocking this user.';
+
+  @override
+  String get enterReason => 'Enter reason...';
+
+  @override
+  String get userReports => 'User Reports';
+
+  @override
+  String get priceTrend => 'Price Trend';
+
+  @override
+  String get adminPrice => 'Official Price';
+
+  @override
+  String get userPrice => 'Market Price';
+
+  @override
+  String get minPrice => 'Min';
+
+  @override
+  String get maxPrice => 'Max';
+
+  @override
+  String get backToHome => 'Back to Home';
+
+  @override
+  String get searchByRegionZone => 'Search by region or zone...';
 }

@@ -1,14 +1,11 @@
 <?php
 // db_connect.php
 // Database configuration
-$host = "localhost";
-$db_name = "an_agrimarket_db";
-$username = "root"; // Default XAMPP username
-$password = "";     // Default XAMPP password is empty
+require_once 'config.php';
 
 try {
-    // Create a PDO instance
-    $conn = new PDO("mysql:host=$host;dbname=$db_name;charset=utf8", $username, $password);
+    // Create a PDO instance using constants from config.php
+    $conn = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8", DB_USER, DB_PASS);
     
     // Set the PDO error mode to exception
     $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

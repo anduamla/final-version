@@ -1,9 +1,9 @@
 <?php
 // register.php
-require_once '../../config/db_connect.php';
 require_once '../common/functions.php';
-
 set_json_headers();
+
+require_once '../../config/db_connect.php';
 
 // Check if request is POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -25,10 +25,13 @@ try {
     $role = isset($_POST['role']) ? strtolower(sanitize_input($_POST['role'])) : '';
     $region = isset($_POST['region']) ? sanitize_input($_POST['region']) : '';
     $zone = isset($_POST['zone']) ? sanitize_input($_POST['zone']) : '';
+    $wereda = isset($_POST['wereda']) ? sanitize_input($_POST['wereda']) : '';
     $car_plate_number = isset($_POST['car_plate_number']) ? sanitize_input($_POST['car_plate_number']) : null;
+    $bank_name = isset($_POST['bank_name']) ? sanitize_input($_POST['bank_name']) : null;
+    $account_number = isset($_POST['account_number']) ? sanitize_input($_POST['account_number']) : null;
 
     // Basic Validation
-    if(empty($full_name) || empty($phone_number) || empty($password) || empty($role) || empty($region) || empty($zone)) {
+    if(empty($full_name) || empty($phone_number) || empty($password) || empty($role) || empty($region) || empty($zone) || empty($wereda)) {
         send_response(false, "Please fill in all required fields.");
     }
 
@@ -87,8 +90,8 @@ try {
     $password_hash = password_hash($password, PASSWORD_BCRYPT);
 
     // 4. Insert into Database
-    $sql = "INSERT INTO users (full_name, phone_number, email, password_hash, role, region, zone, car_plate_number, digital_id_path, license_path, status) 
-            VALUES (:full_name, :phone, :email, :pass, :role, :region, :zone, :car_plate, :digital_id, :license, 'pending')";
+    $sql = "INSERT INTO users (full_name, phone_number, email, password_hash, role, region, zone, wereda, bank_name, account_number, car_plate_number, digital_id_path, license_path, status) 
+            VALUES (:full_name, :phone, :email, :pass, :role, :region, :zone, :wereda, :bank_name, :acc_num, :car_plate, :digital_id, :license, 'pending')";
     
     $stmt = $conn->prepare($sql);
     
@@ -100,6 +103,9 @@ try {
     $stmt->bindParam(':role', $role);
     $stmt->bindParam(':region', $region);
     $stmt->bindParam(':zone', $zone);
+    $stmt->bindParam(':wereda', $wereda);
+    $stmt->bindParam(':bank_name', $bank_name);
+    $stmt->bindParam(':acc_num', $account_number);
     $stmt->bindParam(':car_plate', $car_plate_number);
     $stmt->bindParam(':digital_id', $digital_id_path);
     $stmt->bindParam(':license', $license_path);

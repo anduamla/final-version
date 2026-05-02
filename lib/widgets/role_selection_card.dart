@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../utils/app_colors.dart';
+import 'package:mobile_app/theme/app_colors.dart';
 
 class RoleSelectionCard extends StatelessWidget {
   final String title;
@@ -99,3 +99,4 @@ class RoleSelectionCard extends StatelessWidget {
     );
   }
 }
+

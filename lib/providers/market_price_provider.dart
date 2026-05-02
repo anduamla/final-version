@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../services/api_service.dart';
+import 'package:mobile_app/network/api_service.dart';
+import 'dart:async';
 
 class MarketPrice {
   final int id;
@@ -60,25 +61,58 @@ class MarketPrice {
 class MarketPriceProvider with ChangeNotifier {
   List<MarketPrice> _prices = [];
   bool _isLoading = false;
+  Timer? _refreshTimer;
+
+  MarketPriceProvider() {
+    _startAutoRefresh();
+  }
+
+  void _startAutoRefresh() {
+    _refreshTimer?.cancel();
+    _refreshTimer = Timer.periodic(const Duration(seconds: 30), (timer) {
+      fetchPrices(isSilent: true);
+    });
+  }
+
+  @override
+  void dispose() {
+    _refreshTimer?.cancel();
+    super.dispose();
+  }
 
   List<MarketPrice> get prices => _prices;
   bool get isLoading => _isLoading;
 
-  Future<void> fetchPrices() async {
-    _isLoading = true;
-    notifyListeners();
+  Future<void> fetchPrices({bool isSilent = false}) async {
+    if (!isSilent) {
+      _isLoading = true;
+      notifyListeners();
+    }
 
     try {
       final response = await ApiService.getMarketPrices();
       if (response['success'] == true && response['data'] != null) {
         final List<dynamic> data = response['data'];
-        _prices = data.map((json) => MarketPrice.fromJson(json)).toList();
+        final newPrices = data.map((json) => MarketPrice.fromJson(json)).toList();
+        
+        // Only notify if data actually changed or if it's not a silent refresh
+        if (!isSilent || _prices.length != newPrices.length) {
+          _prices = newPrices;
+          notifyListeners();
+        } else {
+          // Deep compare could be done here, but length is a good enough heuristic for now
+          // Or just update anyway if silent
+          _prices = newPrices;
+          notifyListeners();
+        }
       }
     } catch (e) {
       debugPrint("Error fetching market prices: $e");
     } finally {
-      _isLoading = false;
-      notifyListeners();
+      if (!isSilent) {
+        _isLoading = false;
+        notifyListeners();
+      }
     }
   }
 
@@ -117,3 +151,4 @@ class MarketPriceProvider with ChangeNotifier {
     }
   }
 }
+

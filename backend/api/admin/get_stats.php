@@ -16,8 +16,8 @@ try {
     $stmt = $conn->query("SELECT COUNT(*) as total FROM users WHERE status = 'pending'");
     $pending_approval = $stmt->fetchColumn();
 
-    // Active Trades (Transactions)
-    $stmt = $conn->query("SELECT COUNT(*) as total FROM transactions");
+    // Active Traders
+    $stmt = $conn->query("SELECT COUNT(*) as total FROM users WHERE role = 'trader' AND status = 'approved'");
     $active_trades = $stmt->fetchColumn();
 
     send_response(true, "Admin stats fetched successfully.", [

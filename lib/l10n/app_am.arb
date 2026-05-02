@@ -82,6 +82,7 @@
   "locationDetails": "የአካባቢ መረጃ",
   "region": "ክልል",
   "zone": "ዞን",
+  "wereda": "ወረዳ",
   "vehicleDetails": "የተሽከርካሪ ዝርዝሮች",
   "carPlateNumber": "የመኪና ታርጋ ቁጥር",
   "verificationDocs": "የማረጋገጫ ሰነዶች",
@@ -131,6 +132,77 @@
   "noDataPosted": "እስካሁን የተለጠፈ መረጃ የለም።",
   "invalidQuantity": "ልክ ያልሆነ መጠን",
   "errorPrefix": "ስህተት",
+  "connectionFailed": "ግንኙነት አልተሳካም። እባክዎ ኢንተርኔትዎን ያረጋግጡ።",
+  "serverError": "የሰርቨር ስህተት። እባክዎ ትንሽ ቆይተው እንደገና ይሞክሩ።",
+  "unexpectedError": "ያልታወቀ ስህተት ተከስቷል።",
+  "invalidCredentials": "መግባት አልተሳካም። እባክዎ የስልክ ቁጥርዎን እና የይለፍ ቃልዎን ያረጋግጡ።",
+  "userExists": "ተጠቃሚው አስቀድሞ አለ። እባክዎ ሌላ የስልክ ቁጥር ይሞክሩ።",
+  "userApprovedSuccessfully": "ተጠቃሚው በተሳካ ሁኔታ ጸድቋል",
+  "pleaseEnterReason": "እባክዎ ምክንያት ያስገቡ",
+  "userRejected": "ተጠቃሚው ውድቅ ተደርጓል",
+  "pleaseEnterMessage": "እባክዎ መልዕክት ያስገቡ",
+  "announcementSentSuccess": "ማስታወቂያው ለሁሉም ተጠቃሚዎች በተሳካ ሁኔታ ተልኳል!",
+  "failedToSendAnnouncement": "ማስታወቂያ መላክ አልተሳካም",
+  "pleaseContactSupport": "እባክዎ ለበለጠ መረጃ ድጋፍ ሰጪን ያግኙ።",
+  "userBlocked": "ተጠቃሚው ታግዷል",
+  "userUnblocked": "ተጠቃሚው ታግዶ ተነስቷል",
+  "profileImageUpdated": "የመገለጫ ምስል በተሳካ ሁኔታ ዘምኗል",
+  "failedToUpdateImage": "ምስል ማዘመን አልተሳካም",
+  "updated": "ተዘምኗል",
+  "failed": "አልተሳካም",
+  "error": "ስህተት",
+  "deleteFailed": "ማጥፋት አልተሳካም",
+  "orderMarkedAsPickedUp": "ትዕዛዙ እንደተወሰደ ምልክት ተደርጎበታል",
+  "transporterAssigned": "አጓጓዥ ተመድቧል: {name}",
+  "@transporterAssigned": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "copiedToClipboard": "{label} ወደ ቅንጥብ ሰሌዳ ተቀድቷል",
+  "@copiedToClipboard": {
+    "placeholders": {
+      "label": { "type": "String" }
+    }
+  },
+  "errorPickingImage": "ምስል በመምረጥ ላይ ስህተት",
+  "failedToAssign": "መመደብ አልተሳካም",
+  "noPendingVerifications": "ምንም በመጠባበቅ ላይ ያለ ማረጋገጫ የለም።",
+  "licensePermit": "ፈቃድ / ማረጋገጫ",
+  "rejectUser": "ተጠቃሚን ውድቅ አድርግ",
+  "approveUser": "ተጠቃሚን አጽድቅ",
+  "rejectUserRegistration": "የተጠቃሚ ምዝገባን ውድቅ አድርግ",
+  "whyRejectUser": "{name}ን ለምን ውድቅ ያደርጋሉ?",
+  "@whyRejectUser": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "confirmRejection": "ውድቅ ማድረጉን አረጋግጥ",
+  "markAllAsRead": "ሁሉንም እንደተነበበ ምልክት አድርግ",
+  "noUsersFound": "ምንም ተጠቃሚዎች አልተገኙም።",
+  "userManagement": "የተጠቃሚ አስተዳደር",
+  "sendAnnouncement": "ማስታወቂያ ላክ",
+  "buyerAddressInfo": "የገዢ አድራሻ መረጃ",
+  "close": "ዝጋ",
+  "assignTransporterQuestion": "{name}ን ለዚህ ትዕዛዝ ይመድቡ?",
+  "@assignTransporterQuestion": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "requestTransport": "ትራንስፖርት ይጠይቁ",
+  "editProfile": "መገለጫን ያርትዑ",
+  "save": "አስቀምጥ",
+  "changePassword": "የይለፍ ቃል ቀይር",
+  "change": "ቀይር",
+  "toggleTheme": "በጨለማ እና በብርሃን ገጽታዎች መካከል ይቀያይሩ",
+  "paymentVerification": "የክፍያ ማረጋገጫ",
+  "paymentScreenshot": "የክፍያ ቅጽበታዊ ገጽ እይታ:",
+  "clickToUploadScreenshot": "ቅጽበታዊ ገጽ እይታን ለመጫን ጠቅ ያድርጉ",
+  "confirmAndPlaceOrder": "ያረጋግጡ እና ትዕዛዝ ያስገቡ",
+  "deleteEntry": "ግቤትን አጥፋ",
+  "delete": "አጥፋ",
   "pleaseFillFields": "እባክዎን ሁሉንም አስፈላጊ ቦታዎችን ይሙሉ",
   "addNewProduct": "አዲስ ምርት ይጨምሩ",
   "category": "ምድብ",
@@ -163,6 +235,18 @@
   "myOrders": "የእኔ ትዕዛዞች",
   "requestedTransport": "የተጠየቀ መጓጓዣ",
   "online": "መስመር ላይ",
+  "noOrdersFound": "ምንም ትዕዛዞች አልተገኙም።",
+  "dateLabel": "ቀን",
+  "startLocation": "መነሻ",
+  "destination": "መድረሻ",
+  "unknown": "ያልታወቀ",
+  "transporterAssignedSuccess": "ትራንስፖርተር በተሳካ ሁኔታ ተመድቧል!",
+  "transporter": "አጓጓዥ",
+  "buyer": "ገዢ",
+  "reports": "ሪፖርቶች",
+  "marketAnalysis": "የገበያ ትንተና",
+  "announcements": "ማስታወቂያዎች",
+  "search": "ፈልግ",
   "failedToSend": "መላክ አልተቻለም: {error}",
   "@failedToSend": {
     "placeholders": {
@@ -197,7 +281,7 @@
   "destinationHint": "ለምሳሌ፦ አዲስ አበባ ገበያ",
   "pleaseFillAllFields": "እባክዎ ሁሉንም መስኮች ይሙሉ",
   "sendRequest": "ጥያቄ ይላኩ",
-  "transportRequestMessage": "🚛 *የመጓጓዣ ጥያቄ*\n📍 ከመነሻ: {start}\n🏁 ወደ መድረሻ: {dest}\n📦 መጠን: {amount} {unit}\n\nእባክዎ ዋጋዎን እና ስምምነትዎን ይመልሱ።",
+  "transportRequestMessage": "የመጓጓዣ ጥያቄ\nከመነሻ: {start}\nወደ መድረሻ: {dest}\nመጠን: {amount} {unit}\n\nእባክዎ ዋጋዎን እና ስምምነትዎን ይመልሱ።",
   "@transportRequestMessage": {
     "placeholders": {
       "start": { "type": "String" },
@@ -209,5 +293,97 @@
   "transactionHistory": "የግብይት ታሪክ",
   "noTransactionsFound": "ምንም ግብይት አልተገኘም።",
   "totalBought": "የተገዛበት ጠቅላላ",
-  "totalSold": "የተሸጠበት ጠቅላላ"
+  "totalSold": "የተሸጠበት ጠቅላላ",
+  "ourMission": "ተልእኳችን",
+  "missionStatement": "የኢትዮጵያን አርሶ አደሮች እና የግብርና ንግዶችን ፍትሃዊ ገበያ ጋር በማገናኘት ማብቃት።",
+  "selectYourRole": "የእርስዎን ሚና ይምረጡ",
+  "registerAction": "ይመዝገቡ",
+  "registrationSubtitle": "አስፈላጊ መረጃዎችን እባክዎ ይሙሉ",
+  "alreadyHaveAccount": "አስቀድሞ መለያ ካሎት ",
+  "uploadAction": "ጫን",
+  "registrationTitle": "የ{roleTitle} መመዝገቢያ",
+  "@registrationTitle": {
+    "placeholders": {
+      "roleTitle": {
+        "type": "String",
+        "example": "Farmer"
+      }
+    }
+  },
+  "back": "ተመለስ",
+  "deleteHistory": "የግብይት ታሪክ አጥፋ",
+  "confirmDeleteHistory": "ይህንን የ{date} የግብይት ታሪክ ለማጥፋት እርግጠኛ ነዎት?",
+  "@confirmDeleteHistory": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pickUp": "አንሳ",
+  "transporterDetails": "የአጓጓዥ መረጃ",
+  "transporterName": "የአጓጓዥ ስም",
+  "send": "ላክ",
+  "trackTransporter": "መጓጓዣን ተከታተል",
+  "errorAssigningTransporter": "መጓጓዣን በመመደብ ላይ ስህተት ተከስቷል",
+  "transporterAssignedMessage": "ለ{product} መጓጓዣ መድቤያለሁ። እቃውን ተቀብለው በመንገድ ላይ ናቸው!\n\nየአጓጓዥ መረጃ:\nስም: {name}\nስልክ: {phone}\nየሰሌዳ ቁጥር: {plate}",
+  "@transporterAssignedMessage": {
+    "placeholders": {
+      "product": { "type": "String" },
+      "name": { "type": "String" },
+      "phone": { "type": "String" },
+      "plate": { "type": "String" }
+    }
+  },
+  "forgotPassword": "የይለፍ ቃል ረስተዋል?",
+  "orderAction": "ትዕዛዝ",
+  "commentsTitle": "አስተያየቶች",
+  "noCommentsYet": "እስካሁን ምንም አስተያየት የለም።",
+  "addCommentHint": "አስተያየት ይጨምሩ...",
+  "favorites": "ተወዳጆች",
+  "myFavorites": "የእኔ ተወዳጆች",
+  "invalidPhoneNumber": "እባክዎን ትክክለኛ የስልክ ቁጥር ያስገቡ።",
+  "invalidEmail": "እባክዎን ትክክለኛ የኢሜይል አድራሻ ያስገቡ።",
+  "invalidGmail": "እባክዎን ትክክለኛ የጂሜይል አድራሻ ያስገቡ (ለምሳሌ user@gmail.com)።",
+  "passwordTooShort": "የይለፍ ቃል ቢያንስ 6 ቁምፊዎች መሆን አለበት።",
+  "invalidNameRegion": "ይህ መስክ ቁጥሮችን መያዝ የለበትም።",
+  "minOrderRequired": "ቢያንስ 10 ኩንታል ማዘዝ አለብዎት።",
+  "searchTransporters": "አጓጓዦችን በስም ይፈልጉ...",
+  "confirmAssignTransporter": "አጓጓዥ መድብ",
+  "assignOtherTransporter": "ሌላ አጓጓዥ መድብ",
+  "confirmPickedUp": "ተረክቧል አረጋግጥ",
+  "nameLabel": "ስም",
+  "phoneLabel": "ስልክ",
+  "plateLabel": "ሰሌዳ",
+  "confirmPickedUpTitle": "ተረክቧል አረጋግጥ",
+  "confirmPickedUpMessage": "አጓጓዡ እቃውን መረከቡን እርግጠኛ ነዎት?",
+  "pendingStatus": "በመጠባበቅ ላይ",
+  "pickedUpStatus": "ተወስዷል",
+  "unassignedOrders": "ያልተመደቡ ትዕዛዞች",
+  "requestToPick": "መልበሻ ጠይቅ",
+  "requestToPickSuccess": "ጥያቄው በተሳካ ሁኔታ ለሻጩ ተልኳል።",
+  "poweredBy": "በኢትዮጵያ ነጋዴዎች ትስስር ሲስተም የተዘጋጀ።",
+  "copyrightText": "© 2025 የኢትዮጵያ ነጋዴዎች ትስስር ሲስተም። መብቱ በህግ የተጠበቀ ነው።",
+  "confirmPassword": "የይለፍ ቃል አረጋግጥ",
+  "passwordsDoNotMatch": "የይለፍ ቃሎች አይዛመዱም",
+  "blockUser": "ተጠቃሚን አግድ",
+  "blockReason": "የእገዳ ምክንያት",
+  "searchUsers": "ተጠቃሚዎችን በስም ፈልግ...",
+  "sendReport": "ሪፖርት ላክ",
+  "reportMessage": "የሪፖርት መልዕክት",
+  "typeYourMessage": "መልዕክትዎን እዚህ ይጻፉ...",
+  "reportSentSuccess": "ሪፖርት ተልኳል። ለአስተያየትዎ እናመሰግናለን!",
+  "allUsers": "ሁሉም ተጠቃሚዎች",
+  "blockedStatus": "የታገደ",
+  "reasonForBlocking": "እባክዎ የዚህን ተጠቃሚ የመታገጃ ምክንያት ይጥቀሱ።",
+  "enterReason": "ምክንያቱን ያስገቡ...",
+  "userReports": "የተጠቃሚዎች ሪፖርት",
+  "marketAnalysis": "የገበያ ትንተና",
+  "priceTrend": "የዋጋ አዝማሚያ",
+  "adminPrice": "ኦፊሴላዊ ዋጋ",
+  "userPrice": "የገበያ ዋጋ",
+  "minPrice": "ዝቅተኛ",
+  "maxPrice": "ከፍተኛ",
+  "backToHome": "ወደ ዋናው ተመለስ",
+  "searchByRegionZone": "በክልል ወይም በዞን ይፈልጉ..."
 }

@@ -59,6 +59,7 @@
   "locationDetails": "Location Details",
   "region": "Region",
   "zone": "Zone",
+  "wereda": "Wereda",
   "vehicleDetails": "Vehicle Details",
   "carPlateNumber": "Car Plate Number",
   "verificationDocs": "Verification Documents",
@@ -129,7 +130,77 @@
   "approve": "Approve",
   "addRow": "Add Row",
   "noDataPosted": "No data posted yet.",
-  "errorPrefix": "Error",
+  "connectionFailed": "Connection failed. Please check your internet connection.",
+  "serverError": "Server error. Please try again later.",
+  "unexpectedError": "Unexpected error occurred.",
+  "invalidCredentials": "Login failed. Please check your phone number and password.",
+  "userExists": "User already exists. Please try another phone number.",
+  "userApprovedSuccessfully": "User approved successfully",
+  "pleaseEnterReason": "Please enter a reason",
+  "userRejected": "User Rejected",
+  "pleaseEnterMessage": "Please enter a message",
+  "announcementSentSuccess": "Announcement sent to all users successfully!",
+  "failedToSendAnnouncement": "Failed to send announcement",
+  "pleaseContactSupport": "Please contact support for more details.",
+  "userBlocked": "User Blocked",
+  "userUnblocked": "User Unblocked",
+  "profileImageUpdated": "Profile image updated successfully",
+  "failedToUpdateImage": "Failed to update image",
+  "updated": "Updated",
+  "failed": "Failed",
+  "error": "Error",
+  "deleteFailed": "Delete failed",
+  "orderMarkedAsPickedUp": "Order marked as Picked Up",
+  "transporterAssigned": "Transporter assigned: {name}",
+  "@transporterAssigned": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "copiedToClipboard": "{label} copied to clipboard",
+  "@copiedToClipboard": {
+    "placeholders": {
+      "label": { "type": "String" }
+    }
+  },
+  "errorPickingImage": "Error picking image",
+  "failedToAssign": "Failed to assign",
+  "noPendingVerifications": "No pending verifications.",
+  "licensePermit": "License / Permit",
+  "rejectUser": "REJECT USER",
+  "approveUser": "APPROVE USER",
+  "rejectUserRegistration": "Reject User Registration",
+  "whyRejectUser": "Why are you rejecting {name}?",
+  "@whyRejectUser": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "confirmRejection": "CONFIRM REJECTION",
+  "markAllAsRead": "Mark all as Read",
+  "noUsersFound": "No users found.",
+  "userManagement": "User Management",
+  "sendAnnouncement": "Send Announcement",
+  "buyerAddressInfo": "Buyer Address Information",
+  "close": "CLOSE",
+  "assignTransporterQuestion": "Assign {name} to this order?",
+  "@assignTransporterQuestion": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "requestTransport": "Request Transport",
+  "editProfile": "Edit Profile",
+  "save": "Save",
+  "changePassword": "Change Password",
+  "change": "Change",
+  "toggleTheme": "Toggle between dark and light themes",
+  "paymentVerification": "Payment Verification",
+  "paymentScreenshot": "Payment Screenshot:",
+  "clickToUploadScreenshot": "Click to upload screenshot",
+  "confirmAndPlaceOrder": "Confirm & Place Order",
+  "deleteEntry": "Delete Entry",
+  "delete": "Delete",
   "pleaseFillFields": "Please fill in all required fields",
   "addNewProduct": "Add New Product",
   "category": "Category",
@@ -163,6 +234,18 @@
   "requestedTransport": "Requested Transport",
   "online": "Online",
   "failedToSend": "Failed to send: {error}",
+  "noOrdersFound": "No orders found.",
+  "dateLabel": "Date",
+  "startLocation": "Start",
+  "destination": "Destination",
+  "unknown": "Unknown",
+  "transporterAssignedSuccess": "Transporter assigned successfully!",
+  "transporter": "Transporter",
+  "buyer": "Buyer",
+  "reports": "Reports",
+  "marketAnalysis": "Market Analysis",
+  "announcements": "Announcements",
+  "search": "Search",
   "@failedToSend": {
     "placeholders": {
       "error": {
@@ -196,7 +279,7 @@
   "destinationHint": "e.g. Addis Ababa Market",
   "pleaseFillAllFields": "Please fill all fields",
   "sendRequest": "Send Request",
-  "transportRequestMessage": "🚛 *TRANSPORT REQUEST*\n📍 From: {start}\n🏁 To: {dest}\n📦 Amount: {amount} {unit}\n\nPlease reply with your price and agreement.",
+  "transportRequestMessage": "TRANSPORT REQUEST\nFrom: {start}\nTo: {dest}\nAmount: {amount} {unit}\n\nPlease reply with your price and agreement.",
   "@transportRequestMessage": {
     "placeholders": {
       "start": { "type": "String" },
@@ -208,5 +291,97 @@
   "transactionHistory": "Transaction History",
   "noTransactionsFound": "No transactions found.",
   "totalBought": "Total Bought",
-  "totalSold": "Total Sold"
+  "totalSold": "Total Sold",
+  "ourMission": "Our Mission",
+  "missionStatement": "To empower Ethiopian farmers and agribusinesses by providing a digital bridge to fair markets.",
+  "selectYourRole": "Select Your Role",
+  "registerAction": "register",
+  "registrationSubtitle": "Please fill in the necessary information",
+  "alreadyHaveAccount": "Already have an account? ",
+  "uploadAction": "Upload",
+  "registrationTitle": "{roleTitle} Registration",
+  "@registrationTitle": {
+    "placeholders": {
+      "roleTitle": {
+        "type": "String",
+        "example": "Farmer"
+      }
+    }
+  },
+  "back": "Back",
+  "deleteHistory": "Delete History",
+  "confirmDeleteHistory": "Are you sure you want to delete this transaction history for {date}?",
+  "@confirmDeleteHistory": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "pickUp": "Pick up",
+  "transporterDetails": "Transporter Details",
+  "transporterName": "Transporter Name",
+  "send": "Send",
+  "trackTransporter": "Track Transporter",
+  "errorAssigningTransporter": "Error assigning transporter",
+  "transporterAssignedMessage": "I have assigned a transporter for {product}. They picked up your order and are on the way!\n\nTransporter Details:\nName: {name}\nPhone: {phone}\nPlate Number: {plate}",
+  "@transporterAssignedMessage": {
+    "placeholders": {
+      "product": { "type": "String" },
+      "name": { "type": "String" },
+      "phone": { "type": "String" },
+      "plate": { "type": "String" }
+    }
+  },
+  "forgotPassword": "Forgot Password?",
+  "orderAction": "Order",
+  "commentsTitle": "Comments",
+  "noCommentsYet": "No comments yet.",
+  "addCommentHint": "Add a comment...",
+  "favorites": "Favorites",
+  "myFavorites": "My Favorites",
+  "invalidPhoneNumber": "Please enter a valid phone number.",
+  "invalidEmail": "Please enter a valid email address.",
+  "invalidGmail": "Please enter a valid Gmail address.",
+  "passwordTooShort": "Password must be at least 6 characters long.",
+  "invalidNameRegion": "This field should not contain numbers.",
+  "minOrderRequired": "Minimum order is 10 Quintals.",
+  "searchTransporters": "Search transporters by name...",
+  "confirmAssignTransporter": "Confirm Assign Transporter",
+  "assignOtherTransporter": "Assign Other Transporter",
+  "confirmPickedUp": "Confirm Picked Up",
+  "nameLabel": "Name",
+  "phoneLabel": "Phone",
+  "plateLabel": "Plate",
+  "confirmPickedUpTitle": "Confirm Picked Up",
+  "confirmPickedUpMessage": "Are you sure the transporter has picked up the order?",
+  "pendingStatus": "Pending",
+  "pickedUpStatus": "Picked Up",
+  "unassignedOrders": "Unassigned Orders",
+  "requestToPick": "Request to Pick",
+  "requestToPickSuccess": "Request sent successfully to the seller.",
+  "poweredBy": "Powered by Ethio Trader Linkage System.",
+  "copyrightText": "© 2025 Ethio Trader Linkage System. All Rights Reserved.",
+  "confirmPassword": "Confirm Password",
+  "passwordsDoNotMatch": "Passwords do not match",
+  "blockUser": "Block User",
+  "blockReason": "Block Reason",
+  "searchUsers": "Search users by name...",
+  "sendReport": "Send Report",
+  "reportMessage": "Report Message",
+  "typeYourMessage": "Type your message here...",
+  "reportSentSuccess": "Report sent successfully. Thank you for your feedback!",
+  "allUsers": "All Users",
+  "blockedStatus": "Blocked",
+  "reasonForBlocking": "Please specify the reason for blocking this user.",
+  "enterReason": "Enter reason...",
+  "userReports": "User Reports",
+  "marketAnalysis": "Market Analysis",
+  "priceTrend": "Price Trend",
+  "adminPrice": "Official Price",
+  "userPrice": "Market Price",
+  "minPrice": "Min",
+  "maxPrice": "Max",
+  "backToHome": "Back to Home",
+  "searchByRegionZone": "Search by region or zone..."
 }

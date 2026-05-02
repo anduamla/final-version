@@ -1,9 +1,9 @@
 <?php
 // login.php
-require_once '../../config/db_connect.php';
 require_once '../common/functions.php';
-
 set_json_headers();
+
+require_once '../../config/db_connect.php';
 
 // Check if request is POST
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -31,7 +31,7 @@ try {
     global $conn;
 
     // 2. Fetch User from Database
-    $stmt = $conn->prepare("SELECT id, full_name, phone_number, password_hash, role, status FROM users WHERE phone_number = ? LIMIT 1");
+    $stmt = $conn->prepare("SELECT id, full_name, phone_number, password_hash, role, status, car_plate_number, region, zone, wereda, bank_name, account_number, rejection_reason FROM users WHERE phone_number = ? LIMIT 1");
     $stmt->execute([$phone_number]);
 
     if ($stmt->rowCount() > 0) {
@@ -42,8 +42,21 @@ try {
             
             // 4. Check Account Status
             if ($user['status'] !== 'approved') {
-                $status_msg = ($user['status'] === 'pending') ? "Your account is pending admin approval." : "Your account registration was rejected.";
-                send_response(false, $status_msg, ["status" => $user['status']]);
+                $status_msg = "Your account is not active.";
+                if ($user['status'] === 'pending') {
+                    $status_msg = "Your account is pending admin approval.";
+                } elseif ($user['status'] === 'rejected') {
+                    $status_msg = "Your account registration was rejected.";
+                } elseif ($user['status'] === 'blocked') {
+                    $status_msg = "Your account has been blocked by the administrator.";
+                }
+                
+                $extra_data = ["status" => $user['status']];
+                if (!empty($user['rejection_reason'])) {
+                    $extra_data['rejection_reason'] = $user['rejection_reason'];
+                    $status_msg .= " Reason: " . $user['rejection_reason'];
+                }
+                send_response(false, $status_msg, $extra_data);
             }
 
             // Generate a simple API token (In production, use JWT)
@@ -57,7 +70,14 @@ try {
                     "full_name" => $user['full_name'],
                     "phone_number" => $user['phone_number'],
                     "role" => $user['role'],
-                    "status" => $user['status']
+                    "status" => $user['status'],
+                    "car_plate_number" => $user['car_plate_number'],
+                    "region" => $user['region'],
+                    "zone" => $user['zone'],
+                    "wereda" => $user['wereda'],
+                    "bank_name" => $user['bank_name'],
+                    "account_number" => $user['account_number'],
+                    "rejection_reason" => $user['rejection_reason']
                 ]
             ]);
 

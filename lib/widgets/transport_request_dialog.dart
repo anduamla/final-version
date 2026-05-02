@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:mobile_app/l10n/app_localizations.dart';
-import '../models/user.dart';
-import '../providers/chat_provider.dart';
-import '../providers/user_provider.dart';
-import '../utils/app_colors.dart';
-import '../screens/chat_screen.dart';
+import 'package:mobile_app/models/user_model.dart';
+import 'package:mobile_app/providers/chat_provider.dart';
+import 'package:mobile_app/providers/user_provider.dart';
+import 'package:mobile_app/theme/app_colors.dart';
+import 'package:mobile_app/screens/chat/chat_screen.dart';
 
 class TransportRequestDialog extends StatefulWidget {
   final User transporter;
@@ -133,7 +133,7 @@ class _TransportRequestDialogState extends State<TransportRequestDialog> {
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text('${l10n.errorPrefix}: ${res['message']}'),
+                  content: Text('${l10n.connectionFailed}'),
                 ),
               );
             }
@@ -163,3 +163,8 @@ class _TransportRequestDialogState extends State<TransportRequestDialog> {
     }
   }
 }
+
+
+
+
+
